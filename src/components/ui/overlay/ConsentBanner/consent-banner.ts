@@ -3,17 +3,45 @@ interface ConsentWindow extends Window {
   gtag: (...args: unknown[]) => void;
   __consentState: { decided: boolean; categories: Record<string, boolean> } | undefined;
   __consentAnalyticsInjected: boolean | undefined;
-  __consentBannerIsSetupBound: boolean | undefined;
   openConsentSettings: (() => void) | undefined;
   openDialog: ((id: string) => void) | undefined;
   closeDialog: ((id: string) => void) | undefined;
 }
 const w = window as unknown as ConsentWindow;
 
+let activeBanner: { nodes: (HTMLElement | null)[]; dispose: () => void } | undefined;
+
+function disposeBanner() {
+  activeBanner?.dispose();
+  activeBanner = undefined;
+}
+
 function initConsentBanner() {
   const configEl = document.getElementById('consent-config-data');
   const gcmMapEl = document.getElementById('consent-gcm-map-data');
-  if (!configEl || !gcmMapEl) return;
+  const banner = document.getElementById('consent-banner');
+  const dialogEl = document.getElementById('consent-settings');
+  const acceptBtn = document.getElementById('consent-accept-all');
+  const declineBtn = document.getElementById('consent-decline-all');
+  const customizeBtn = document.getElementById('consent-customize');
+  const saveBtn = document.getElementById('consent-save-preferences');
+  const reopenerBtn = document.getElementById('consent-reopener');
+
+  // Repeated page loads can retain the whole UI or replace only some controls.
+  const nodes = [
+    configEl,
+    gcmMapEl,
+    banner,
+    dialogEl,
+    acceptBtn,
+    declineBtn,
+    customizeBtn,
+    saveBtn,
+    reopenerBtn,
+  ];
+  if (activeBanner && nodes.every((node, i) => node === activeBanner?.nodes[i])) return;
+  disposeBanner();
+  if (!configEl || !gcmMapEl || !banner) return;
 
   const config = JSON.parse(configEl.textContent!);
   const categoryGcmMap = JSON.parse(gcmMapEl.textContent!);
@@ -23,7 +51,8 @@ function initConsentBanner() {
   const DELAY = config.showDelay;
   let hideBannerTimeout: ReturnType<typeof setTimeout> | null = null;
   let currentDialogObserver: MutationObserver | null = null;
-  let bindController: AbortController | null = null;
+  const bindController = new AbortController();
+  let showBannerTimeout: ReturnType<typeof setTimeout> | undefined;
 
   // ── Storage helpers ──
   function getStored() {
@@ -82,12 +111,14 @@ function initConsentBanner() {
     });
     if (!analyticsGranted) return;
     if (w.__consentAnalyticsInjected) return;
-    w.__consentAnalyticsInjected = true;
 
     const gtmMeta = document.querySelector('meta[name="gtm-id"]');
     const gaMeta = document.querySelector('meta[name="ga-id"]');
     const gtmId = gtmMeta ? gtmMeta.getAttribute('content') : null;
     const gaId = gaMeta ? gaMeta.getAttribute('content') : null;
+
+    if (!gtmId && !gaId) return;
+    w.__consentAnalyticsInjected = true;
 
     if (gtmId) {
       w.dataLayer = w.dataLayer || [];
@@ -135,6 +166,7 @@ function initConsentBanner() {
   }
 
   function hideBanner() {
+    clearTimeout(showBannerTimeout);
     if (hideBannerTimeout) {
       clearTimeout(hideBannerTimeout);
       hideBannerTimeout = null;
@@ -234,18 +266,12 @@ function initConsentBanner() {
       return;
     }
 
-    setTimeout(showBanner, DELAY);
+    showBannerTimeout = setTimeout(showBanner, DELAY);
   }
 
   // ── Re-show banner when Dialog closes without saving ──
   function watchDialogClose() {
-    const dialogEl = document.getElementById('consent-settings');
     if (!dialogEl) return;
-
-    if (currentDialogObserver) {
-      currentDialogObserver.disconnect();
-      currentDialogObserver = null;
-    }
 
     currentDialogObserver = new MutationObserver(function (mutations) {
       mutations.forEach(function (mutation) {
@@ -266,17 +292,7 @@ function initConsentBanner() {
 
   // ── Bind event listeners ──
   function bindEvents() {
-    if (bindController) {
-      bindController.abort();
-    }
-    bindController = new AbortController();
     const signal = bindController.signal;
-
-    const acceptBtn = document.getElementById('consent-accept-all');
-    const declineBtn = document.getElementById('consent-decline-all');
-    const customizeBtn = document.getElementById('consent-customize');
-    const saveBtn = document.getElementById('consent-save-preferences');
-    const reopenerBtn = document.getElementById('consent-reopener');
 
     if (acceptBtn)
       acceptBtn.addEventListener(
@@ -328,14 +344,22 @@ function initConsentBanner() {
     watchDialogClose();
   }
 
-  // Run on page load and view transitions
-  function setup() {
-    init();
-    bindEvents();
-  }
-
-  setup();
+  init();
+  bindEvents();
+  activeBanner = {
+    nodes,
+    dispose() {
+      bindController.abort();
+      currentDialogObserver?.disconnect();
+      clearTimeout(showBannerTimeout);
+      if (hideBannerTimeout !== null) clearTimeout(hideBannerTimeout);
+      if (w.openConsentSettings === openSettings) w.openConsentSettings = undefined;
+    },
+  };
 }
 
+document.addEventListener('astro:before-swap', disposeBanner);
 initConsentBanner();
 document.addEventListener('astro:page-load', initConsentBanner);
+
+export {};
