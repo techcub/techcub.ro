@@ -227,8 +227,7 @@ export function VerticalTabs({
     if (!isValidElement(child)) return null;
 
     const tabContentId = (child.props as Record<string, unknown>)?.['data-tab-content'] as
-      | string
-      | undefined;
+      string | undefined;
     if (!tabContentId) return child;
 
     const isActive = tabContentId === activeTabId;

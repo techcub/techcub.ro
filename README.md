@@ -4,7 +4,7 @@ Site-ul oficial [techcub.ro](https://techcub.ro), construit cu Astro, Tailwind C
 
 ![Astro 7.5](https://img.shields.io/badge/Astro-7.5-BC52EE)
 ![Tailwind 4.3](https://img.shields.io/badge/Tailwind-4.3-38BDF8)
-![TypeScript 5.7](https://img.shields.io/badge/TypeScript-5.7-3178C6)
+![TypeScript 6.0](https://img.shields.io/badge/TypeScript-6.0-3178C6)
 
 ## Cerinte
 
