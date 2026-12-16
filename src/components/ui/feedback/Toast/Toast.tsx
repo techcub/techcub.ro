@@ -34,12 +34,20 @@ let toastCount = 0;
 const icons: Record<ToastVariant, ReactNode> = {
   default: null,
   success: <Icon name="check-circle" size="md" />,
-  error:   <Icon name="x-circle"     size="md" />,
+  error: <Icon name="x-circle" size="md" />,
   warning: <Icon name="alert-triangle" size="md" />,
-  info:    <Icon name="info"          size="md" />,
+  info: <Icon name="info" size="md" />,
 };
 
-function ToastItem({ toast, onDismiss, locale }: { toast: Toast; onDismiss: (id: string) => void; locale: Locale }) {
+function ToastItem({
+  toast,
+  onDismiss,
+  locale,
+}: {
+  toast: Toast;
+  onDismiss: (id: string) => void;
+  locale: Locale;
+}) {
   const [isExiting, setIsExiting] = useState(false);
   const variant = toast.variant || 'default';
 
@@ -65,30 +73,34 @@ function ToastItem({ toast, onDismiss, locale }: { toast: Toast; onDismiss: (id:
       className={cn(
         toastVariants({ variant }),
         'pointer-events-auto',
-        isExiting ? 'opacity-0 translate-x-full transition-all duration-300' : 'animate-toast-in'
+        isExiting ? 'translate-x-full opacity-0 transition-all duration-300' : 'animate-toast-in'
       )}
       role="alert"
     >
       {icons[variant] && (
-        <div className={cn('mt-0.5', toastIconColors[variant])}>
-          {icons[variant]}
-        </div>
+        <div className={cn('mt-0.5', toastIconColors[variant])}>{icons[variant]}</div>
       )}
-      <div className="flex-1 min-w-0">
-        {toast.title && (
-          <p className="text-sm font-semibold">{toast.title}</p>
-        )}
+      <div className="min-w-0 flex-1">
+        {toast.title && <p className="text-sm font-semibold">{toast.title}</p>}
         {toast.description && (
-          <p className="text-sm text-foreground-muted mt-0.5">{toast.description}</p>
+          <p className="text-foreground-muted mt-0.5 text-sm">{toast.description}</p>
         )}
       </div>
       <button
         type="button"
-        className="shrink-0 p-1 -mr-1 -mt-1 rounded-md text-foreground-muted hover:text-foreground transition-colors"
+        className="text-foreground-muted hover:text-foreground -mt-1 -mr-1 shrink-0 rounded-md p-1 transition-colors"
         onClick={handleDismiss}
         aria-label={t('common.dismiss', locale)}
       >
-        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          className="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
@@ -97,7 +109,13 @@ function ToastItem({ toast, onDismiss, locale }: { toast: Toast; onDismiss: (id:
   );
 }
 
-export function ToastProvider({ children, locale = defaultLocale }: { children: ReactNode; locale?: Locale }) {
+export function ToastProvider({
+  children,
+  locale = defaultLocale,
+}: {
+  children: ReactNode;
+  locale?: Locale;
+}) {
   const [toasts, setToasts] = useState<Toast[]>([]);
 
   const toast = useCallback((options: Omit<Toast, 'id'>) => {
@@ -122,7 +140,7 @@ export function ToastProvider({ children, locale = defaultLocale }: { children: 
         can jump to.
       */}
       <div
-        className="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 max-w-[420px] w-full pointer-events-none"
+        className="pointer-events-none fixed right-4 bottom-4 z-[100] flex w-full max-w-[420px] flex-col gap-2"
         role="region"
         aria-live="polite"
         aria-label={t('common.notifications', locale)}

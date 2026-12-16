@@ -125,11 +125,14 @@ async function liveItems(): Promise<NotificationItem[]> {
 }
 
 async function verifyPage(item: NotificationItem): Promise<boolean> {
-  const response = await fetch(new URL(`${item.path.replace(/\/$/, '')}/`, businessConfig.website), {
-    redirect: 'manual',
-    cache: 'no-store',
-    signal: AbortSignal.timeout(15000),
-  });
+  const response = await fetch(
+    new URL(`${item.path.replace(/\/$/, '')}/`, businessConfig.website),
+    {
+      redirect: 'manual',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(15000),
+    }
+  );
   if (!response.ok || !response.headers.get('Content-Type')?.includes('text/html')) {
     await response.body?.cancel();
     return false;

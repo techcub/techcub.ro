@@ -167,65 +167,74 @@ const languageAlternates = Object.fromEntries(
   />
 
   <div class="min-h-screen pt-16">
-  <!-- Article Hero -->
-  <ArticleHero
-    title={title}
-    description={description}
-    publishedAt={publishedAt}
-    updatedAt={updatedAt}
-    author={author}
-    tags={tags}
-    image={image}
-    imageAlt={imageAlt}
-    svgSlug={svgSlug}
-    body={body}
-  />
+    <!-- Article Hero -->
+    <ArticleHero
+      title={title}
+      description={description}
+      publishedAt={publishedAt}
+      updatedAt={updatedAt}
+      author={author}
+      tags={tags}
+      image={image}
+      imageAlt={imageAlt}
+      svgSlug={svgSlug}
+      body={body}
+    />
 
-  <article class="pt-8 pb-[var(--space-section-md)]">
-    <div class:list={[
-      'mx-auto px-6 max-w-7xl',
-      sidebarActive && (sidebarOnLeft
-        ? 'xl:grid xl:grid-cols-[15rem_minmax(0,1fr)] xl:gap-10'
-        : 'xl:grid xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-10'),
-    ]}>
-      {sidebarActive && sidebarOnLeft && (
-        <aside class="hidden xl:block" aria-label={t('blog.tableOfContents', locale)}>
-          <TableOfContents
-            headings={headings}
-            maxDepth={tocConfig?.maxDepth ?? 3}
-            minHeadings={tocConfig?.minHeadings ?? 3}
-            sticky
-          />
-        </aside>
-      )}
+    <article class="pt-8 pb-[var(--space-section-md)]">
+      <div
+        class:list={[
+          'mx-auto max-w-7xl px-6',
+          sidebarActive &&
+            (sidebarOnLeft
+              ? 'xl:grid xl:grid-cols-[15rem_minmax(0,1fr)] xl:gap-10'
+              : 'xl:grid xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-10'),
+        ]}
+      >
+        {
+          sidebarActive && sidebarOnLeft && (
+            <aside class="hidden xl:block" aria-label={t('blog.tableOfContents', locale)}>
+              <TableOfContents
+                headings={headings}
+                maxDepth={tocConfig?.maxDepth ?? 3}
+                minHeadings={tocConfig?.minHeadings ?? 3}
+                sticky
+              />
+            </aside>
+          )
+        }
 
-      <div class:list={['min-w-0 max-w-4xl w-full mx-auto', sidebarActive && 'xl:mx-0']}>
-      <!-- Breadcrumbs -->
-      <Breadcrumbs items={breadcrumbs} class="mb-8" />
+        <div class:list={['mx-auto w-full max-w-4xl min-w-0', sidebarActive && 'xl:mx-0']}>
+          <!-- Breadcrumbs -->
+          <Breadcrumbs items={breadcrumbs} class="mb-8" />
 
-      {sidebarActive && (
-        <div class="xl:hidden mb-10">
-          <TableOfContents
-            headings={headings}
-            maxDepth={tocConfig?.maxDepth ?? 3}
-            minHeadings={tocConfig?.minHeadings ?? 3}
-            collapsible
-          />
-        </div>
-      )}
+          {
+            sidebarActive && (
+              <div class="mb-10 xl:hidden">
+                <TableOfContents
+                  headings={headings}
+                  maxDepth={tocConfig?.maxDepth ?? 3}
+                  minHeadings={tocConfig?.minHeadings ?? 3}
+                  collapsible
+                />
+              </div>
+            )
+          }
 
-      {inlineActive && (
-        <div class="mb-10 rounded-xl border border-border bg-background-secondary p-5">
-          <TableOfContents
-            headings={headings}
-            maxDepth={tocConfig?.maxDepth ?? 3}
-            minHeadings={tocConfig?.minHeadings ?? 3}
-          />
-        </div>
-      )}
+          {
+            inlineActive && (
+              <div class="border-border bg-background-secondary mb-10 rounded-xl border p-5">
+                <TableOfContents
+                  headings={headings}
+                  maxDepth={tocConfig?.maxDepth ?? 3}
+                  minHeadings={tocConfig?.minHeadings ?? 3}
+                />
+              </div>
+            )
+          }
 
-      <!-- Article Content -->
-      <!--
+          <!-- Article Content -->
+          <!--
         The reading surface is framed like the TOC card beside it: same
         corner radius, same surface. The border stays neutral rather than
         brand-tinted — an accent suits a small card, but reads as
@@ -234,61 +243,67 @@ const languageAlternates = Object.fromEntries(
         starts at `sm` so a phone held upright keeps the full screen
         width for the text.
       -->
-      <div class="sm:rounded-xl sm:border sm:border-border sm:bg-card sm:p-8 lg:p-10">
-        <div
-          class="prose prose-lg max-w-none"
-          data-reveal-content
-        >
-          <slot />
+          <div class="sm:border-border sm:bg-card sm:rounded-xl sm:border sm:p-8 lg:p-10">
+            <div class="prose prose-lg max-w-none" data-reveal-content>
+              <slot />
+            </div>
+          </div>
+
+          <!-- Share buttons (centered, above the divider) -->
+          <div class="mt-12 flex justify-center" data-reveal>
+            <ShareButtons title={title} url={fullUrl} />
+          </div>
+
+          <!-- Article Footer -->
+          <footer class="border-border mt-12 flex justify-center border-t pt-8" data-reveal>
+            <Button href={getBlogBaseUrl(locale)} variant="brand-outline" size="sm">
+              <Icon name="arrow-left" size="sm" />
+              {t('blog.backToBlog', locale)}
+            </Button>
+          </footer>
         </div>
+
+        {
+          sidebarActive && !sidebarOnLeft && (
+            <aside class="hidden xl:block" aria-label={t('blog.tableOfContents', locale)}>
+              <TableOfContents
+                headings={headings}
+                maxDepth={tocConfig?.maxDepth ?? 3}
+                minHeadings={tocConfig?.minHeadings ?? 3}
+                sticky
+              />
+            </aside>
+          )
+        }
       </div>
+    </article>
 
-      <!-- Share buttons (centered, above the divider) -->
-      <div class="mt-12 flex justify-center" data-reveal>
-        <ShareButtons title={title} url={fullUrl} />
-      </div>
+    {showComments && <Comments />}
 
-      <!-- Article Footer -->
-      <footer class="border-border mt-12 border-t pt-8 flex justify-center" data-reveal>
-        <Button href={getBlogBaseUrl(locale)} variant="brand-outline" size="sm">
-          <Icon name="arrow-left" size="sm" />
-          {t('blog.backToBlog', locale)}
-        </Button>
-      </footer>
-      </div>
+    <!-- Related Posts -->
+    {
+      tags.length > 0 && (
+        <div class="mx-auto max-w-7xl px-6" data-reveal>
+          <RelatedPosts currentSlug={slug} tags={tags} locale={locale} maxPosts={3} />
+        </div>
+      )
+    }
 
-      {sidebarActive && !sidebarOnLeft && (
-        <aside class="hidden xl:block" aria-label={t('blog.tableOfContents', locale)}>
-          <TableOfContents
-            headings={headings}
-            maxDepth={tocConfig?.maxDepth ?? 3}
-            minHeadings={tocConfig?.minHeadings ?? 3}
-            sticky
-          />
-        </aside>
-      )}
-    </div>
-  </article>
-
-  {showComments && (
-    <Comments />
-  )}
-
-  <!-- Related Posts -->
-  {tags.length > 0 && (
-    <div class="mx-auto max-w-7xl px-6" data-reveal>
-      <RelatedPosts currentSlug={slug} tags={tags} locale={locale} maxPosts={3} />
-    </div>
-  )}
-
-  <!-- Closing CTA -->
-  <BlogCta
-    locale={locale}
-    ctaClass="glitch:hidden bg-background-secondary"
-    bandSectionClass="hidden glitch:block relative z-10 py-[var(--space-section-md)] bg-background-secondary"
-    bandMaxWidth="7xl"
-  />
+    <!-- Closing CTA -->
+    <BlogCta
+      locale={locale}
+      ctaClass="glitch:hidden bg-background-secondary"
+      bandSectionClass="hidden glitch:block relative z-10 py-[var(--space-section-md)] bg-background-secondary"
+      bandMaxWidth="7xl"
+    />
   </div>
 
-  <Footer slot="footer" layout="columns" background="default" maxWidth="7xl" showCopyright showSocial />
+  <Footer
+    slot="footer"
+    layout="columns"
+    background="default"
+    maxWidth="7xl"
+    showCopyright
+    showSocial
+  />
 </BaseLayout>

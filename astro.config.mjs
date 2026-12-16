@@ -168,7 +168,10 @@ function faviconAssets() {
         for (const [name, size] of Object.entries(pngSizes)) {
           await writeFile(join(out, name), await renderFaviconPng(logoMark, size));
         }
-        await writeFile(join(out, 'logo-email-transparent.png'), await renderFaviconPng(logoMark, 192));
+        await writeFile(
+          join(out, 'logo-email-transparent.png'),
+          await renderFaviconPng(logoMark, 192)
+        );
         await writeFile(join(out, 'favicon.svg'), buildFaviconSvg(logoMark));
         await writeFile(join(out, 'favicon.ico'), await renderFaviconIco(logoMark));
 
@@ -402,9 +405,21 @@ export default defineConfig({
       }),
       RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       RESEND_FROM_EMAIL: envField.string({ context: 'server', access: 'secret', optional: true }),
-      NEWSLETTER_SERVICE_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
-      NEWSLETTER_SERVICE_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
-      PUBLIC_NEWSLETTER_ENABLED: envField.boolean({ context: 'client', access: 'public', default: true }),
+      NEWSLETTER_SERVICE_URL: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      NEWSLETTER_SERVICE_TOKEN: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      PUBLIC_NEWSLETTER_ENABLED: envField.boolean({
+        context: 'client',
+        access: 'public',
+        default: true,
+      }),
       GOOGLE_SITE_VERIFICATION: envField.string({
         context: 'server',
         access: 'public',

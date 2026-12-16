@@ -134,13 +134,12 @@ export function renderOgSvg({
   const lineHeight = Math.round(fontSize * 1.21);
   const blockHeight = lines.length * lineHeight;
   // Centre the title block vertically; shift up slightly when a subtitle is shown.
-  const baseTitleY =
-    (HEIGHT - blockHeight) / 2 + lineHeight * 0.78 + (subtitle ? -28 : 0);
+  const baseTitleY = (HEIGHT - blockHeight) / 2 + lineHeight * 0.78 + (subtitle ? -28 : 0);
 
   const titleEls = lines
     .map(
       (line, i) =>
-        `<text x="80" y="${baseTitleY + i * lineHeight}" font-size="${fontSize}" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" letter-spacing="-2.5">${escapeXml(line)}</text>`,
+        `<text x="80" y="${baseTitleY + i * lineHeight}" font-size="${fontSize}" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" letter-spacing="-2.5">${escapeXml(line)}</text>`
     )
     .join('\n  ');
 
@@ -193,7 +192,6 @@ function truncate(text: string, max: number): string {
   const kept = lastSpace > max * 0.6 ? clipped.slice(0, lastSpace) : clipped;
   return kept.replace(/[\s.,;:—-]+$/, '') + '…';
 }
-
 
 /** Path (relative to site root) for a blog post's generated OG image. */
 export function getBlogOgPath(slug: string): string {

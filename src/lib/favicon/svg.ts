@@ -1,8 +1,4 @@
-export function buildFaviconSvg(
-  logoMark: string,
-  fgColor = '#ffffff',
-  size = 48
-): string {
+export function buildFaviconSvg(logoMark: string, fgColor = '#ffffff', size = 48): string {
   const viewBox = logoMark.match(/viewBox="([^"]+)"/)?.[1];
   const content = logoMark.match(/<svg[^>]*>([\s\S]*)<\/svg>/)?.[1];
 

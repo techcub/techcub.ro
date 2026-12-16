@@ -2,4 +2,9 @@
 import LegalPageView from '@/components/pages/views/LegalPageView.astro';
 import { legalContent } from '@/config/legal-content';
 ---
-<LegalPageView locale="en" {...legalContent.en.privacy} languageAlternates={{ ro: '/confidentialitate', en: '/en/privacy' }} />
+
+<LegalPageView
+  locale="en"
+  {...legalContent.en.privacy}
+  languageAlternates={{ ro: '/confidentialitate', en: '/en/privacy' }}
+/>

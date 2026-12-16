@@ -46,19 +46,18 @@ const locales = enabled ? getLocales() : [];
 
 const triggerLabel = t('nav.selectLanguage', currentLocale);
 const currentLanguageLabel = t('nav.currentLanguage', currentLocale);
-
 ---
 
 {
   enabled && (
-    <div class={cn('relative lang-wrapper', className)}>
+    <div class={cn('lang-wrapper relative', className)}>
       <button
         type="button"
         class={cn(
-          'lang-trigger inline-flex items-center gap-1.5 rounded-full border border-border-strong px-2.5 py-1.5',
+          'lang-trigger border-border-strong inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5',
           'text-foreground-muted hover:text-foreground hover:bg-secondary',
           'transition-colors duration-(--transition-fast)',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2'
+          'focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none'
         )}
         aria-haspopup="menu"
         aria-expanded="false"
@@ -66,7 +65,7 @@ const currentLanguageLabel = t('nav.currentLanguage', currentLocale);
       >
         <LanguageFlag locale={currentLocale} class="lang-flag" />
         {!compact && (
-          <span class="text-xs font-semibold uppercase tracking-wide">{currentLocale}</span>
+          <span class="text-xs font-semibold tracking-wide uppercase">{currentLocale}</span>
         )}
         <svg
           class="lang-chevron h-3 w-3 flex-shrink-0 transition-transform duration-200"
@@ -85,9 +84,9 @@ const currentLanguageLabel = t('nav.currentLanguage', currentLocale);
 
       <div
         class={cn(
-          'lang-panel absolute right-0 top-full mt-2 z-50',
-          'w-48 rounded-xl border border-border bg-background shadow-lg',
-          'p-1.5 hidden'
+          'lang-panel absolute top-full right-0 z-50 mt-2',
+          'border-border bg-background w-48 rounded-xl border shadow-lg',
+          'hidden p-1.5'
         )}
         role="menu"
         aria-label={triggerLabel}
@@ -223,12 +222,19 @@ const currentLanguageLabel = t('nav.currentLanguage', currentLocale);
       // ArrowDown move through the items (wrapping), Home/End jump to the
       // first/last item.
       panel.addEventListener('keydown', (e: KeyboardEvent) => {
-        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Home' && e.key !== 'End') return;
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Home' && e.key !== 'End')
+          return;
         const items = Array.from(rows);
         if (!items.length) return;
         e.preventDefault();
-        if (e.key === 'Home') { items[0].focus(); return; }
-        if (e.key === 'End') { items[items.length - 1].focus(); return; }
+        if (e.key === 'Home') {
+          items[0].focus();
+          return;
+        }
+        if (e.key === 'End') {
+          items[items.length - 1].focus();
+          return;
+        }
         const index = items.indexOf(document.activeElement as HTMLAnchorElement);
         const delta = e.key === 'ArrowDown' ? 1 : -1;
         const next = index === -1 ? 0 : (index + delta + items.length) % items.length;
@@ -253,7 +259,10 @@ const currentLanguageLabel = t('nav.currentLanguage', currentLocale);
         const openPanel = document.querySelector<HTMLElement>('.lang-panel:not(.hidden)');
         closeAllLangPanels();
         if (openPanel) {
-          openPanel.closest('.lang-wrapper')?.querySelector<HTMLButtonElement>('.lang-trigger')?.focus();
+          openPanel
+            .closest('.lang-wrapper')
+            ?.querySelector<HTMLButtonElement>('.lang-trigger')
+            ?.focus();
         }
       });
     }

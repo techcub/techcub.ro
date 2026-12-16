@@ -50,102 +50,117 @@ const categoryGcmMapJson = JSON.stringify(categoryGcmMap);
 const configJson = JSON.stringify(consentConfig);
 ---
 
-{consentEnabled && (
-  <>
-    {/* Bottom/Top Bar Banner */}
-    <div
-      id="consent-banner"
-      class:list={[
-        'consent-banner',
-        isTop ? 'consent-banner--top' : 'consent-banner--bottom',
-        className,
-      ]}
-      role="dialog"
-      aria-modal="false"
-      aria-label={bannerAriaLabel}
-    >
-      <div class="consent-banner-inner">
-        <div class="consent-banner-content">
-          <p class="consent-banner-heading" id="consent-banner-heading">
-            {ui.heading}
-          </p>
-          <p class="consent-banner-description">
-            {ui.description}
-            {privacyPolicyUrl && (
-              <>
-                {' '}
-                <a href={privacyPolicyUrl} class="consent-privacy-link">
-                  {privacyPolicyLabel}
-                </a>
-              </>
-            )}
-          </p>
-        </div>
-        <div class="consent-banner-actions">
-          <Button variant="primary" size="sm" id="consent-accept-all">
-            {ui.acceptAll}
-          </Button>
-          <Button variant="secondary" size="sm" id="consent-decline-all">
-            {ui.declineAll}
-          </Button>
-          <Button variant="link" size="sm" id="consent-customize">
-            {ui.customize}
-          </Button>
-        </div>
-      </div>
-    </div>
-
-    {/* Settings Panel via Dialog */}
-    <Dialog id="consent-settings" title={ui.settingsHeading} size="md">
-      <div class="consent-settings-body">
-        {Object.entries(consentConfig.categories).map(([key, cat]) => (
-          <div class="consent-category" data-category={key}>
-            <div class="consent-category-info">
-              <span class="consent-category-label">{cat.label}</span>
-              {cat.required && (
-                <span class="consent-category-badge">{alwaysOnLabel}</span>
+{
+  consentEnabled && (
+    <>
+      {/* Bottom/Top Bar Banner */}
+      <div
+        id="consent-banner"
+        class:list={[
+          'consent-banner',
+          isTop ? 'consent-banner--top' : 'consent-banner--bottom',
+          className,
+        ]}
+        role="dialog"
+        aria-modal="false"
+        aria-label={bannerAriaLabel}
+      >
+        <div class="consent-banner-inner">
+          <div class="consent-banner-content">
+            <p class="consent-banner-heading" id="consent-banner-heading">
+              {ui.heading}
+            </p>
+            <p class="consent-banner-description">
+              {ui.description}
+              {privacyPolicyUrl && (
+                <>
+                  {' '}
+                  <a href={privacyPolicyUrl} class="consent-privacy-link">
+                    {privacyPolicyLabel}
+                  </a>
+                </>
               )}
-              <p class="consent-category-description">{cat.description}</p>
-            </div>
-            <Switch
-              id={`consent-${key}`}
-              size="sm"
-              checked={cat.required || cat.defaultEnabled}
-              disabled={cat.required}
-              class="shrink-0 mt-0.5"
-            />
+            </p>
           </div>
-        ))}
+          <div class="consent-banner-actions">
+            <Button variant="primary" size="sm" id="consent-accept-all">
+              {ui.acceptAll}
+            </Button>
+            <Button variant="secondary" size="sm" id="consent-decline-all">
+              {ui.declineAll}
+            </Button>
+            <Button variant="link" size="sm" id="consent-customize">
+              {ui.customize}
+            </Button>
+          </div>
+        </div>
       </div>
 
-      <div slot="footer" class="consent-settings-footer">
-        <Button variant="primary" size="sm" fullWidth id="consent-save-preferences">
-          {ui.savePreferences}
-        </Button>
-      </div>
-    </Dialog>
+      {/* Settings Panel via Dialog */}
+      <Dialog id="consent-settings" title={ui.settingsHeading} size="md">
+        <div class="consent-settings-body">
+          {Object.entries(consentConfig.categories).map(([key, cat]) => (
+            <div class="consent-category" data-category={key}>
+              <div class="consent-category-info">
+                <span class="consent-category-label">{cat.label}</span>
+                {cat.required && <span class="consent-category-badge">{alwaysOnLabel}</span>}
+                <p class="consent-category-description">{cat.description}</p>
+              </div>
+              <Switch
+                id={`consent-${key}`}
+                size="sm"
+                checked={cat.required || cat.defaultEnabled}
+                disabled={cat.required}
+                class="mt-0.5 shrink-0"
+              />
+            </div>
+          ))}
+        </div>
 
-    {/* Reopener Button */}
-    <button
-      type="button"
-      id="consent-reopener"
-      class:list={[
-        'consent-reopener',
-        isTop ? 'consent-reopener--top' : 'consent-reopener--bottom',
-      ]}
-      aria-label={reopenerAriaLabel}
-    >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-      </svg>
-    </button>
+        <div slot="footer" class="consent-settings-footer">
+          <Button variant="primary" size="sm" fullWidth id="consent-save-preferences">
+            {ui.savePreferences}
+          </Button>
+        </div>
+      </Dialog>
 
-    {/* Config data for client script */}
-    <script is:inline type="application/json" id="consent-config-data" set:html={configJson} />
-    <script is:inline type="application/json" id="consent-gcm-map-data" set:html={categoryGcmMapJson} />
-    <script src="./consent-banner.ts"></script>
-  </>
-)}
+      {/* Reopener Button */}
+      <button
+        type="button"
+        id="consent-reopener"
+        class:list={[
+          'consent-reopener',
+          isTop ? 'consent-reopener--top' : 'consent-reopener--bottom',
+        ]}
+        aria-label={reopenerAriaLabel}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+      </button>
+
+      {/* Config data for client script */}
+      <script is:inline type="application/json" id="consent-config-data" set:html={configJson} />
+      <script
+        is:inline
+        type="application/json"
+        id="consent-gcm-map-data"
+        set:html={categoryGcmMapJson}
+      />
+      <script src="./consent-banner.ts" />
+    </>
+  )
+}
 
 <style>
   /* ─── Banner ─── */
@@ -334,7 +349,9 @@ const configJson = JSON.stringify(consentConfig);
 
   .consent-reopener:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+    box-shadow:
+      0 0 0 2px var(--background),
+      0 0 0 4px var(--ring);
   }
 
   /* ─── Responsive ─── */

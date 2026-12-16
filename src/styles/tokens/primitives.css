@@ -73,17 +73,17 @@
      are unaffected.
      ------------------------------------------------------------------------- */
   --success-strong: oklch(48% 0.15 145); /* 6.1:1 on white */
-  --warning-strong: oklch(47% 0.12 85);  /* 6.9:1 on white */
-  --error-strong: oklch(50% 0.20 25);    /* 6.7:1 on white */
-  --info-strong: oklch(48% 0.17 260);    /* 6.7:1 on white */
+  --warning-strong: oklch(47% 0.12 85); /* 6.9:1 on white */
+  --error-strong: oklch(50% 0.2 25); /* 6.7:1 on white */
+  --info-strong: oklch(48% 0.17 260); /* 6.7:1 on white */
 }
 
 html.dark {
   /* Same roles, inverted: light enough to read on a dark surface. */
   --success-strong: oklch(80% 0.16 145); /* 11.1:1 on the dark card */
-  --warning-strong: oklch(85% 0.15 85);  /* 12.3:1 */
-  --error-strong: oklch(74% 0.16 25);    /*  7.9:1 */
-  --info-strong: oklch(78% 0.13 260);    /*  9.6:1 */
+  --warning-strong: oklch(85% 0.15 85); /* 12.3:1 */
+  --error-strong: oklch(74% 0.16 25); /*  7.9:1 */
+  --info-strong: oklch(78% 0.13 260); /*  9.6:1 */
 
   /* The `-light` tints flip to near-black in dark mode (18% lightness), but
      the `-foreground` text meant to sit on them did not, so a Badge rendered

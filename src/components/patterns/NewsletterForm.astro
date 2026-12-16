@@ -63,12 +63,8 @@ const showDevNotice = unconfigured && import.meta.env.DEV;
 ---
 
 <div class={cn('newsletter', className)}>
-  {heading && (
-    <p class="mb-1 text-base font-semibold text-foreground">{heading}</p>
-  )}
-  {description && (
-    <p class="mb-4 text-sm text-foreground-muted text-balance">{description}</p>
-  )}
+  {heading && <p class="text-foreground mb-1 text-base font-semibold">{heading}</p>}
+  {description && <p class="text-foreground-muted mb-4 text-sm text-balance">{description}</p>}
 
   <form
     class="newsletter-form"
@@ -103,9 +99,20 @@ const showDevNotice = unconfigured && import.meta.env.DEV;
       </Button>
     </div>
 
-    <label class="mt-3 flex items-start gap-2 text-xs text-foreground-muted">
-      <input type="checkbox" name="consent" value={CONSENT_VERSION} required class="mt-0.5 accent-brand-500" />
-      <span>{t('newsletter.consent', locale)} <a class="underline" href={locale === 'en' ? '/en/privacy' : '/confidentialitate'}>{t('newsletter.privacyLink', locale)}</a></span>
+    <label class="text-foreground-muted mt-3 flex items-start gap-2 text-xs">
+      <input
+        type="checkbox"
+        name="consent"
+        value={CONSENT_VERSION}
+        required
+        class="accent-brand-500 mt-0.5"
+      />
+      <span
+        >{t('newsletter.consent', locale)}
+        <a class="underline" href={locale === 'en' ? '/en/privacy' : '/confidentialitate'}
+          >{t('newsletter.privacyLink', locale)}</a
+        ></span
+      >
     </label>
     <div class="hidden" aria-hidden="true">
       <input type="text" name="honeypot" tabindex="-1" autocomplete="off" />
@@ -113,26 +120,26 @@ const showDevNotice = unconfigured && import.meta.env.DEV;
 
     <!-- Reserved line: the status message appears here without shifting
          whatever sits below the form. -->
-    <p
-      class="newsletter-message mt-3 min-h-5 text-sm"
-      role="status"
-      aria-live="polite"
-    ></p>
+    <p class="newsletter-message mt-3 min-h-5 text-sm" role="status" aria-live="polite"></p>
   </form>
 
-  {showDevNotice && (
-    <p class="mt-2 text-xs text-foreground-subtle text-balance" data-newsletter-dev-notice>
-      {t('newsletter.notConfigured', locale)}
-    </p>
-  )}
+  {
+    showDevNotice && (
+      <p class="text-foreground-subtle mt-2 text-xs text-balance" data-newsletter-dev-notice>
+        {t('newsletter.notConfigured', locale)}
+      </p>
+    )
+  }
 
-  {unconfigured && !import.meta.env.DEV && (
-    <p class="mt-2 text-xs text-foreground-subtle text-balance">
-      {t('newsletter.unavailable', locale)}
-    </p>
-  )}
+  {
+    unconfigured && !import.meta.env.DEV && (
+      <p class="text-foreground-subtle mt-2 text-xs text-balance">
+        {t('newsletter.unavailable', locale)}
+      </p>
+    )
+  }
 
-  {note && <p class="mt-2 text-xs text-foreground-subtle text-balance">{note}</p>}
+  {note && <p class="text-foreground-subtle mt-2 text-xs text-balance">{note}</p>}
 </div>
 
 <script>

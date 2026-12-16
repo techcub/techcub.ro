@@ -34,7 +34,9 @@ export async function forwardNewsletter(
       signal: AbortSignal.timeout(25000),
     });
     if (!response.ok) {
-      console.error(JSON.stringify({ event: 'newsletter_proxy_upstream', status: response.status }));
+      console.error(
+        JSON.stringify({ event: 'newsletter_proxy_upstream', status: response.status })
+      );
       await response.body?.cancel();
       return failure(response.status === 400 ? 400 : 503);
     }

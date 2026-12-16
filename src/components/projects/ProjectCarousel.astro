@@ -34,9 +34,7 @@ const imageClass = hasMultiple ? 'aspect-video w-full object-cover' : 'w-full h-
 // LCP candidate when a video is the first slide), so it gets the same image
 // pipeline treatment as a regular slide.
 const posters = await Promise.all(
-  slides.map((slide) =>
-    isVideoSlide(slide) ? getImage({ src: slide.poster, width: 1280 }) : null
-  )
+  slides.map((slide) => (isVideoSlide(slide) ? getImage({ src: slide.poster, width: 1280 }) : null))
 );
 ---
 
@@ -55,103 +53,123 @@ const posters = await Promise.all(
     to suggesting depth. Dark screenshots are unaffected — they already read
     as a distinct shape — and dark mode keeps its own ring.
   -->
-  <div class="relative overflow-hidden rounded-xl media-shadow ring-1 ring-border dark:ring-white/10">
+  <div
+    class="media-shadow ring-border relative overflow-hidden rounded-xl ring-1 dark:ring-white/10"
+  >
     <div
       class="carousel-track flex snap-x snap-mandatory overflow-x-auto scroll-smooth"
       data-carousel-track
       tabindex="0"
       aria-live="polite"
     >
-      {slides.map((slide, i) => (
-        <div
-          class="carousel-slide w-full shrink-0 snap-center"
-          role="group"
-          aria-roledescription="slide"
-          aria-label={`${i + 1} of ${slides.length}`}
-          data-carousel-slide
-          data-index={i}
-        >
-          {isVideoSlide(slide) ? (
-            <video
-              class="aspect-video w-full object-cover"
-              src={slide.video}
-              poster={posters[i]?.src}
-              controls
-              playsinline
-              preload="none"
-              aria-label={slide.alt}
-            />
-          ) : (
-            <Image
-              src={slide.src}
-              alt={slide.alt}
-              widths={[640, 960, 1280]}
-              sizes="(max-width: 1024px) 100vw, 640px"
-              class={imageClass}
-              loading={i === 0 ? 'eager' : 'lazy'}
-            />
-          )}
-        </div>
-      ))}
+      {
+        slides.map((slide, i) => (
+          <div
+            class="carousel-slide w-full shrink-0 snap-center"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${slides.length}`}
+            data-carousel-slide
+            data-index={i}
+          >
+            {isVideoSlide(slide) ? (
+              <video
+                class="aspect-video w-full object-cover"
+                src={slide.video}
+                poster={posters[i]?.src}
+                controls
+                playsinline
+                preload="none"
+                aria-label={slide.alt}
+              />
+            ) : (
+              <Image
+                src={slide.src}
+                alt={slide.alt}
+                widths={[640, 960, 1280]}
+                sizes="(max-width: 1024px) 100vw, 640px"
+                class={imageClass}
+                loading={i === 0 ? 'eager' : 'lazy'}
+              />
+            )}
+          </div>
+        ))
+      }
     </div>
   </div>
 
-  {hasMultiple && (
-    <div class="mt-4 flex items-center justify-between gap-3">
-      <button
-        type="button"
-        class="carousel-nav inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border-strong bg-background text-foreground shadow-sm transition-colors hover:border-brand-500 hover:bg-background-secondary hover:text-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-        data-carousel-prev
-        aria-label={t('projects.carouselPreviousSlide', locale)}
-        aria-controls={carouselId}
-      >
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-        </svg>
-      </button>
-
-      <div class="flex items-center gap-3">
-        <div
-          class="flex items-center gap-2"
-          role="tablist"
-          aria-label={t('projects.carouselChooseSlide', locale)}
-          data-carousel-dots
+  {
+    hasMultiple && (
+      <div class="mt-4 flex items-center justify-between gap-3">
+        <button
+          type="button"
+          class="carousel-nav border-border-strong bg-background text-foreground hover:border-brand-500 hover:bg-background-secondary hover:text-brand-500 focus-visible:ring-brand-500 inline-flex h-10 w-10 items-center justify-center rounded-lg border shadow-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+          data-carousel-prev
+          aria-label={t('projects.carouselPreviousSlide', locale)}
+          aria-controls={carouselId}
         >
-          {slides.map((_, i) => (
-            <button
-              type="button"
-              class="carousel-dot h-2 w-2 rounded-full bg-border transition-all hover:bg-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[active=true]:w-6 data-[active=true]:bg-brand-500"
-              data-carousel-dot
-              data-index={i}
-              role="tab"
-              aria-label={`Go to slide ${i + 1}`}
-              aria-selected={i === 0 ? 'true' : 'false'}
-              data-active={i === 0 ? 'true' : 'false'}
-            ></button>
-          ))}
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div class="flex items-center gap-3">
+          <div
+            class="flex items-center gap-2"
+            role="tablist"
+            aria-label={t('projects.carouselChooseSlide', locale)}
+            data-carousel-dots
+          >
+            {slides.map((_, i) => (
+              <button
+                type="button"
+                class="carousel-dot bg-border hover:bg-brand-400 focus-visible:ring-brand-500 focus-visible:ring-offset-background data-[active=true]:bg-brand-500 h-2 w-2 rounded-full transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none data-[active=true]:w-6"
+                data-carousel-dot
+                data-index={i}
+                role="tab"
+                aria-label={`Go to slide ${i + 1}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                data-active={i === 0 ? 'true' : 'false'}
+              />
+            ))}
+          </div>
+          <span
+            class="text-foreground-muted text-xs font-medium tabular-nums"
+            data-carousel-counter
+            aria-hidden="true"
+          >
+            <span data-carousel-current>1</span> / {slides.length}
+          </span>
         </div>
-        <span
-          class="text-xs font-medium text-foreground-muted tabular-nums"
-          data-carousel-counter
-          aria-hidden="true"
-        >
-          <span data-carousel-current>1</span> / {slides.length}
-        </span>
-      </div>
 
-      <button
-        type="button"
-        class="carousel-nav inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border-strong bg-background text-foreground shadow-sm transition-colors hover:border-brand-500 hover:bg-background-secondary hover:text-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-        data-carousel-next
-        aria-label={t('projects.carouselNextSlide', locale)}
-        aria-controls={carouselId}
-      >
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-        </svg>
-      </button>
-    </div>
-  )}
+        <button
+          type="button"
+          class="carousel-nav border-border-strong bg-background text-foreground hover:border-brand-500 hover:bg-background-secondary hover:text-brand-500 focus-visible:ring-brand-500 inline-flex h-10 w-10 items-center justify-center rounded-lg border shadow-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+          data-carousel-next
+          aria-label={t('projects.carouselNextSlide', locale)}
+          aria-controls={carouselId}
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    )
+  }
 </div>
 
 <style>
@@ -241,19 +259,23 @@ const posters = await Promise.all(
 
       // Track active slide on scroll to update dots + counter
       let scrollTimeout: number | undefined;
-      track.addEventListener('scroll', () => {
-        if (scrollTimeout) window.clearTimeout(scrollTimeout);
-        scrollTimeout = window.setTimeout(() => {
-          const i = currentIndex();
-          dots.forEach((dot, j) => {
-            const active = i === j;
-            dot.dataset.active = active ? 'true' : 'false';
-            dot.setAttribute('aria-selected', active ? 'true' : 'false');
-          });
-          if (counter) counter.textContent = String(i + 1);
-          pauseInactiveVideos(i);
-        }, 80);
-      }, { passive: true });
+      track.addEventListener(
+        'scroll',
+        () => {
+          if (scrollTimeout) window.clearTimeout(scrollTimeout);
+          scrollTimeout = window.setTimeout(() => {
+            const i = currentIndex();
+            dots.forEach((dot, j) => {
+              const active = i === j;
+              dot.dataset.active = active ? 'true' : 'false';
+              dot.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            if (counter) counter.textContent = String(i + 1);
+            pauseInactiveVideos(i);
+          }, 80);
+        },
+        { passive: true }
+      );
     });
   }
 

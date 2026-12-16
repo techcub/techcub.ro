@@ -26,10 +26,12 @@ interface Props {
 
 const { locale = defaultLocale } = Astro.props;
 
-const hero = tData<{ badge: string; titleLead: string; titleHighlight: string; description: string }>(
-  'pages.contact.hero',
-  locale
-)!;
+const hero = tData<{
+  badge: string;
+  titleLead: string;
+  titleHighlight: string;
+  description: string;
+}>('pages.contact.hero', locale)!;
 
 const socialLinks = resolveSocialLinks(siteConfig.socialLinks);
 
@@ -73,7 +75,8 @@ const channels = [
     </Badge>
 
     <h1 slot="title">
-      {hero.titleLead} <span class="text-brand-500">{hero.titleHighlight}</span>
+      {hero.titleLead}
+      <span class="text-brand-500">{hero.titleHighlight}</span>
     </h1>
 
     <p slot="description" class="!text-balance">
@@ -82,51 +85,73 @@ const channels = [
   </Hero>
 
   <!-- Contact Section -->
-  <section class="relative isolate overflow-hidden py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+  <section
+    class="bg-background-secondary border-border relative isolate overflow-hidden border-t py-[var(--space-section-md)]"
+  >
     <div class="relative z-10 mx-auto max-w-5xl px-6">
-      <div class="grid grid-cols-1 glitch:grid-cols-5 gap-10 glitch:gap-16 items-stretch">
-
+      <div class="glitch:grid-cols-5 glitch:gap-16 grid grid-cols-1 items-stretch gap-10">
         <!-- Left column: contact form -->
-        <div class="glitch:col-span-3 h-full sm:max-w-xl sm:mx-auto glitch:max-w-none glitch:mx-0" data-reveal data-reveal-ease="smooth">
-          <Card padding="lg" class="h-full flex flex-col justify-center">
-            <h2 class="font-display text-xl font-bold text-foreground mb-6 sm:text-center glitch:text-left">{t('pages.contact.formTitle', locale)}</h2>
+        <div
+          class="glitch:col-span-3 glitch:max-w-none glitch:mx-0 h-full sm:mx-auto sm:max-w-xl"
+          data-reveal
+          data-reveal-ease="smooth"
+        >
+          <Card padding="lg" class="flex h-full flex-col justify-center">
+            <h2
+              class="font-display text-foreground glitch:text-left mb-6 text-xl font-bold sm:text-center"
+            >
+              {t('pages.contact.formTitle', locale)}
+            </h2>
             <ContactForm />
           </Card>
         </div>
 
         <!-- Right column: contact channels -->
-        <div class="glitch:col-span-2 space-y-4 sm:max-w-xl sm:mx-auto glitch:max-w-none glitch:mx-0" data-reveal data-reveal-delay="1" data-reveal-ease="smooth">
-          <div class="sm:text-center glitch:text-left">
-            <h2 class="font-display text-lg font-bold text-foreground mb-1">{t('pages.contact.channelsTitle', locale)}</h2>
-            <p class="text-sm text-foreground-muted">{t('pages.contact.channelsSubtitle', locale)}</p>
+        <div
+          class="glitch:col-span-2 glitch:max-w-none glitch:mx-0 space-y-4 sm:mx-auto sm:max-w-xl"
+          data-reveal
+          data-reveal-delay="1"
+          data-reveal-ease="smooth"
+        >
+          <div class="glitch:text-left sm:text-center">
+            <h2 class="font-display text-foreground mb-1 text-lg font-bold">
+              {t('pages.contact.channelsTitle', locale)}
+            </h2>
+            <p class="text-foreground-muted text-sm">
+              {t('pages.contact.channelsSubtitle', locale)}
+            </p>
           </div>
 
           <!-- Channel list -->
           <div class="space-y-2">
-            {channels.map((ch) => (
-              <a
-                href={ch.href}
-                {...ch.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
-                class="block group"
-              >
-                <Card hover padding="sm" class="h-full">
-                  <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500">
-                      <Icon name={ch.icon} size="sm" />
+            {
+              channels.map((ch) => (
+                <a
+                  href={ch.href}
+                  {...(ch.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  class="group block"
+                >
+                  <Card hover padding="sm" class="h-full">
+                    <div class="flex items-center gap-3">
+                      <div class="from-brand-500/20 to-brand-500/5 text-brand-500 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br">
+                        <Icon name={ch.icon} size="sm" />
+                      </div>
+                      <div class="min-w-0 flex-1">
+                        <p class="text-foreground text-sm font-semibold">{ch.label}</p>
+                        <p class="text-foreground-muted truncate text-xs">{ch.value}</p>
+                      </div>
+                      <Icon
+                        name="arrow-up-right"
+                        size="sm"
+                        class="text-foreground-muted group-hover:text-brand-500 shrink-0 transition-colors"
+                      />
                     </div>
-                    <div class="min-w-0 flex-1">
-                      <p class="font-semibold text-sm text-foreground">{ch.label}</p>
-                      <p class="text-xs text-foreground-muted truncate">{ch.value}</p>
-                    </div>
-                    <Icon name="arrow-up-right" size="sm" class="text-foreground-muted group-hover:text-brand-500 transition-colors shrink-0" />
-                  </div>
-                </Card>
-              </a>
-            ))}
+                  </Card>
+                </a>
+              ))
+            }
           </div>
-
         </div>
-
       </div>
     </div>
   </section>

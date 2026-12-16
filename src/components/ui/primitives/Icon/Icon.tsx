@@ -32,14 +32,14 @@ const sizes: Record<string, string> = {
  */
 const iconMap: Record<string, string> = {
   // Social & brand → Simple Icons
-  github:           'simple-icons:github',
-  'x-twitter':      'simple-icons:x',
-  twitter:          'simple-icons:x',
-  instagram:        'simple-icons:instagram',
-  facebook:         'simple-icons:facebook',
-  whatsapp:         'simple-icons:whatsapp',
-  linkedin:         'simple-icons:linkedin',
-  bluesky:          'simple-icons:bluesky',
+  github: 'simple-icons:github',
+  'x-twitter': 'simple-icons:x',
+  twitter: 'simple-icons:x',
+  instagram: 'simple-icons:instagram',
+  facebook: 'simple-icons:facebook',
+  whatsapp: 'simple-icons:whatsapp',
+  linkedin: 'simple-icons:linkedin',
+  bluesky: 'simple-icons:bluesky',
   // Tech stack → Simple Icons
 };
 

@@ -10,7 +10,7 @@ Fixes # (issue number, if applicable)
 - [ ] New feature or component
 - [ ] Documentation update
 - [ ] Refactor or code quality improvement
-- [ ] Other: ___
+- [ ] Other: \_\_\_
 
 ## Checklist
 

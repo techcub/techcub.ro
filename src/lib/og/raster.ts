@@ -69,4 +69,3 @@ async function probeTextRendering(): Promise<boolean> {
     return true; // Never let the probe itself break a build.
   }
 }
-

@@ -109,22 +109,27 @@ const analyticsDataJson = JSON.stringify({
 });
 ---
 
-{/* ── Umami — privacy-friendly, cookieless analytics ──
+{
+  /* ── Umami — privacy-friendly, cookieless analytics ──
     Loads directly (no consent gating): Umami sets no cookies and stores no
     personal data, so it needs no cookie banner. Self-host by overriding
-    PUBLIC_UMAMI_SRC. */}
-{hasUmami && (
-  <script is:inline async src={umamiSrc} data-website-id={umamiId}></script>
-)}
+    PUBLIC_UMAMI_SRC. */
+}
+{hasUmami && <script is:inline async src={umamiSrc} data-website-id={umamiId} />}
 
 {/* Analytics data element — read by all inline scripts below */}
-{hasAnalytics && (
-  <script is:inline type="application/json" id="analytics-data" set:html={analyticsDataJson} />
-)}
+{
+  hasAnalytics && (
+    <script is:inline type="application/json" id="analytics-data" set:html={analyticsDataJson} />
+  )
+}
 
 {/* ── No consent: load GTM directly ── */}
-{noConsent && hasGtm && (
-  <script is:inline set:html={`
+{
+  noConsent && hasGtm && (
+    <script
+      is:inline
+      set:html={`
     (function(){
       const d = JSON.parse(document.getElementById('analytics-data').textContent);
       const i = d.gtmId;
@@ -136,14 +141,19 @@ const analyticsDataJson = JSON.stringify({
       j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
       f.parentNode.insertBefore(j, f);
     })();
-  `} />
-)}
+  `}
+    />
+  )
+}
 
 {/* ── No consent: load GA directly ── */}
-{noConsent && hasGa && (
-  <>
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
-    <script is:inline set:html={`
+{
+  noConsent && hasGa && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+      <script
+        is:inline
+        set:html={`
       (function(){
         const d = JSON.parse(document.getElementById('analytics-data').textContent);
         window.dataLayer = window.dataLayer || [];
@@ -151,13 +161,18 @@ const analyticsDataJson = JSON.stringify({
         gtag('js', new Date());
         gtag('config', d.gaId);
       })();
-    `} />
-  </>
-)}
+    `}
+      />
+    </>
+  )
+}
 
 {/* ── Consent enabled: set consent defaults BEFORE loading scripts ── */}
-{consentEnabled && hasAnalytics && (
-  <script is:inline set:html={`
+{
+  consentEnabled && hasAnalytics && (
+    <script
+      is:inline
+      set:html={`
     (function(){
       const d = JSON.parse(document.getElementById('analytics-data').textContent);
       window.dataLayer = window.dataLayer || [];
@@ -200,12 +215,17 @@ const analyticsDataJson = JSON.stringify({
       gtag('consent', 'default', gcmValues);
       window.__consentState = { decided: decided, categories: categories };
     })();
-  `} />
-)}
+  `}
+    />
+  )
+}
 
 {/* ── V2 mode: load GTM after consent defaults ── */}
-{isV2 && hasGtm && (
-  <script is:inline set:html={`
+{
+  isV2 && hasGtm && (
+    <script
+      is:inline
+      set:html={`
     (function(){
       const d = JSON.parse(document.getElementById('analytics-data').textContent);
       const i = d.gtmId;
@@ -217,14 +237,19 @@ const analyticsDataJson = JSON.stringify({
       j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
       f.parentNode.insertBefore(j, f);
     })();
-  `} />
-)}
+  `}
+    />
+  )
+}
 
 {/* ── V2 mode: load GA after consent defaults ── */}
-{isV2 && hasGa && (
-  <>
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
-    <script is:inline set:html={`
+{
+  isV2 && hasGa && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+      <script
+        is:inline
+        set:html={`
       (function(){
         const d = JSON.parse(document.getElementById('analytics-data').textContent);
         window.dataLayer = window.dataLayer || [];
@@ -232,21 +257,22 @@ const analyticsDataJson = JSON.stringify({
         gtag('js', new Date());
         gtag('config', d.gaId);
       })();
-    `} />
-  </>
-)}
+    `}
+      />
+    </>
+  )
+}
 
 {/* ── Strict mode: meta tags for consent banner dynamic injection ── */}
-{isStrict && hasGtm && (
-  <meta name="gtm-id" content={gtmId} />
-)}
-{isStrict && hasGa && (
-  <meta name="ga-id" content={gaId} />
-)}
+{isStrict && hasGtm && <meta name="gtm-id" content={gtmId} />}
+{isStrict && hasGa && <meta name="ga-id" content={gaId} />}
 
 {/* ── Strict mode: conditionally load GTM if consent already granted ── */}
-{isStrict && hasGtm && (
-  <script is:inline set:html={`
+{
+  isStrict && hasGtm && (
+    <script
+      is:inline
+      set:html={`
     (function(){
       const d = JSON.parse(document.getElementById('analytics-data').textContent);
       if (window.__consentState && window.__consentState.decided && window.__consentState.categories[d.analyticsCategoryKey]) {
@@ -260,12 +286,17 @@ const analyticsDataJson = JSON.stringify({
         f.parentNode.insertBefore(j, f);
       }
     })();
-  `} />
-)}
+  `}
+    />
+  )
+}
 
 {/* ── Strict mode: conditionally load GA if consent already granted ── */}
-{isStrict && hasGa && (
-  <script is:inline set:html={`
+{
+  isStrict && hasGa && (
+    <script
+      is:inline
+      set:html={`
     (function(){
       const d = JSON.parse(document.getElementById('analytics-data').textContent);
       if (window.__consentState && window.__consentState.decided && window.__consentState.categories[d.analyticsCategoryKey]) {
@@ -279,5 +310,7 @@ const analyticsDataJson = JSON.stringify({
         gtag('config', d.gaId);
       }
     })();
-  `} />
-)}
+  `}
+    />
+  )
+}

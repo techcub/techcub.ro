@@ -22,12 +22,7 @@ export async function renderFaviconPng(
 }
 
 /** Build a multi-size favicon.ico (16/32/48) from the outlined SVG. */
-export async function renderFaviconIco(
-  logoMark: string,
-  fgColor = '#ffffff'
-): Promise<Buffer> {
-  const pngs = await Promise.all(
-    [16, 32, 48].map((s) => renderFaviconPng(logoMark, s, fgColor))
-  );
+export async function renderFaviconIco(logoMark: string, fgColor = '#ffffff'): Promise<Buffer> {
+  const pngs = await Promise.all([16, 32, 48].map((s) => renderFaviconPng(logoMark, s, fgColor)));
   return pngToIco(pngs);
 }

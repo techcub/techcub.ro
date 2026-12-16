@@ -27,18 +27,29 @@ interface Props {
   letter?: string;
 }
 
-const {
-  size = 'md',
-  class: className,
-  letter: letterProp,
-} = Astro.props;
+const { size = 'md', class: className, letter: letterProp } = Astro.props;
 
-const sizeClasses: Record<string, { box: string; text: string; radius: string; img: string; px: number }> = {
-  sm:    { box: 'w-5 h-5',   text: 'text-[14px]', radius: 'rounded-[4px]',  img: 'h-5 w-auto',  px: 20 },
-  md:    { box: 'w-6 h-6',   text: 'text-[16px]', radius: 'rounded-[5px]',  img: 'h-6 w-auto',  px: 24 },
-  lg:    { box: 'w-8 h-8',   text: 'text-[22px]', radius: 'rounded-[6px]',  img: 'h-8 w-auto',  px: 32 },
-  xl:    { box: 'w-12 h-12', text: 'text-[34px]', radius: 'rounded-[8px]',  img: 'h-12 w-auto', px: 48 },
-  '2xl': { box: 'w-24 h-24', text: 'text-[68px]', radius: 'rounded-[14px]', img: 'h-24 w-auto', px: 96 },
+const sizeClasses: Record<
+  string,
+  { box: string; text: string; radius: string; img: string; px: number }
+> = {
+  sm: { box: 'w-5 h-5', text: 'text-[14px]', radius: 'rounded-[4px]', img: 'h-5 w-auto', px: 20 },
+  md: { box: 'w-6 h-6', text: 'text-[16px]', radius: 'rounded-[5px]', img: 'h-6 w-auto', px: 24 },
+  lg: { box: 'w-8 h-8', text: 'text-[22px]', radius: 'rounded-[6px]', img: 'h-8 w-auto', px: 32 },
+  xl: {
+    box: 'w-12 h-12',
+    text: 'text-[34px]',
+    radius: 'rounded-[8px]',
+    img: 'h-12 w-auto',
+    px: 48,
+  },
+  '2xl': {
+    box: 'w-24 h-24',
+    text: 'text-[68px]',
+    radius: 'rounded-[14px]',
+    img: 'h-24 w-auto',
+    px: 96,
+  },
 };
 
 const { box, text, radius, img, px } = sizeClasses[size] ?? sizeClasses.md;
@@ -50,38 +61,42 @@ const useBrandMark = !letterProp;
 const letter = letterProp ?? siteConfig.name.charAt(0).toUpperCase();
 ---
 
-{useBrandMark ? (
-  <span
-    role="img"
-    aria-label={siteConfig.branding.logo.alt}
-    set:html={logoMark}
-    style={`height: ${px}px`}
-    class={cn(
-      'brand-logo inline-flex aspect-[77/64] shrink-0 items-center justify-center text-foreground',
-      img,
-      // Neutralise the brand-tint background the call sites pass for the
-      // monogram badge (e.g. `bg-brand-600`) — a custom logo shouldn't sit on
-      // a coloured square. The trailing class wins via tailwind-merge, while
-      // non-background utilities (e.g. `mx-auto`) are preserved.
-      className,
-      'bg-transparent'
-    )}
-  />
-) : (
-  <span
-    class={cn(
-      'inline-flex items-center justify-center shrink-0',
-      'bg-brand-500 text-white',
-      'font-display font-bold leading-none select-none',
-      box, text, radius,
-      className
-    )}
-    aria-label={siteConfig.branding.logo.alt}
-    role="img"
-  >
-    {letter}
-  </span>
-)}
+{
+  useBrandMark ? (
+    <span
+      role="img"
+      aria-label={siteConfig.branding.logo.alt}
+      set:html={logoMark}
+      style={`height: ${px}px`}
+      class={cn(
+        'brand-logo text-foreground inline-flex aspect-[77/64] shrink-0 items-center justify-center',
+        img,
+        // Neutralise the brand-tint background the call sites pass for the
+        // monogram badge (e.g. `bg-brand-600`) — a custom logo shouldn't sit on
+        // a coloured square. The trailing class wins via tailwind-merge, while
+        // non-background utilities (e.g. `mx-auto`) are preserved.
+        className,
+        'bg-transparent'
+      )}
+    />
+  ) : (
+    <span
+      class={cn(
+        'inline-flex shrink-0 items-center justify-center',
+        'bg-brand-500 text-white',
+        'font-display leading-none font-bold select-none',
+        box,
+        text,
+        radius,
+        className
+      )}
+      aria-label={siteConfig.branding.logo.alt}
+      role="img"
+    >
+      {letter}
+    </span>
+  )
+}
 
 <style>
   :global(.brand-logo svg) {

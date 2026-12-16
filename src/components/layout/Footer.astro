@@ -18,11 +18,7 @@
  */
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib/cn';
-import {
-  getFooterNavItems,
-  getLegalLinks,
-  getLogoHref,
-} from '@/config/nav.config';
+import { getFooterNavItems, getLegalLinks, getLogoHref } from '@/config/nav.config';
 import { footerVariants, footerColumnGridVariants } from './footer.variants';
 import Logo from '@/components/ui/marketing/Logo/Logo.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
@@ -170,7 +166,8 @@ const showFooterNewsletter = layout === 'columns' && !!siteConfig.newsletter?.en
  * them into three.
  */
 const resolvedColumns: 2 | 3 | 4 =
-  columns ?? (Math.min(4, Math.max(2, (hideLogo ? 0 : 1) + resolvedLinkGroups.length)) as 2 | 3 | 4);
+  columns ??
+  (Math.min(4, Math.max(2, (hideLogo ? 0 : 1) + resolvedLinkGroups.length)) as 2 | 3 | 4);
 
 /**
  * Equal columns cannot hold a signup block and four link groups on one row:
@@ -268,339 +265,383 @@ function getSocialIcon(platform: string): string {
 
 <footer class={footerClasses} data-pagefind-ignore {...attrs}>
   <div class={cn('mx-auto px-6', maxWidthClass)}>
-    {layout === 'centered' && (
-      <>
-        {/* One centered axis, top to bottom: identity, then navigation. The
+    {
+      layout === 'centered' && (
+        <>
+          {/* One centered axis, top to bottom: identity, then navigation. The
              legal bar below shares the same centre line — no left-aligned
              mass anywhere, matching centred page layouts. */}
-        <div class="flex flex-col items-center text-center gap-[var(--space-stack-lg)]">
-          {!hideLogo && (
-            <div class="flex flex-col items-center gap-3">
-              {hasLogoSlot ? (
-                <slot name="logo" />
-              ) : (
-                <a href={logoHref} class="flex items-center gap-2">
-                  <Logo size="md" class="bg-brand-600" />
-                  <span class="font-display text-base font-bold text-brand-600 dark:text-foreground">
-                    {siteConfig.name}
-                  </span>
-                </a>
-              )}
-              {(hasTaglineSlot || footerTagline) && (
-                <p class="text-sm font-medium text-foreground">
-                  {hasTaglineSlot ? <slot name="tagline" /> : footerTagline}
-                </p>
-              )}
-              {footerNote && <p class="text-sm text-foreground-muted">{footerNote}</p>}
-            </div>
-          )}
-
-          <nav class="flex flex-wrap justify-center gap-x-[var(--space-inline-lg)] gap-y-3 text-sm font-medium text-foreground-muted">
-            {allNavItems.map((item) => (
-              <a
-                href={item.href}
-                class="transition-colors hover:text-foreground"
-                target={item.external || item.href.startsWith('http') ? '_blank' : undefined}
-                rel={item.external || item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-
-        {/* max-sm:pb-12 keeps the last centered line clear of the floating
-             back-to-top button, which covers the bottom-right corner on
-             narrow viewports where the line runs nearly full-width. */}
-        {(showCopyright || resolvedLegalLinks.length > 0) && (
-          <div class="mt-[var(--space-stack-lg)] pt-[var(--space-stack-lg)] max-sm:pb-12 border-t border-border flex flex-col items-center text-center gap-2">
-            {showCopyright && (
-              <p class="text-sm text-foreground-muted text-balance" set:html={legalLine} />
-            )}
-            {resolvedLegalLinks.length > 0 && (
-              <nav class="flex flex-wrap justify-center gap-x-[var(--space-inline-lg)] gap-y-2 text-xs text-foreground-muted">
-                {resolvedLegalLinks.map((link) => (
-                  <a href={link.href} class="transition-colors hover:text-foreground">
-                    {link.label}
+          <div class="flex flex-col items-center gap-[var(--space-stack-lg)] text-center">
+            {!hideLogo && (
+              <div class="flex flex-col items-center gap-3">
+                {hasLogoSlot ? (
+                  <slot name="logo" />
+                ) : (
+                  <a href={logoHref} class="flex items-center gap-2">
+                    <Logo size="md" class="bg-brand-600" />
+                    <span class="font-display text-brand-600 dark:text-foreground text-base font-bold">
+                      {siteConfig.name}
+                    </span>
                   </a>
-                ))}
-              </nav>
+                )}
+                {(hasTaglineSlot || footerTagline) && (
+                  <p class="text-foreground text-sm font-medium">
+                    {hasTaglineSlot ? <slot name="tagline" /> : footerTagline}
+                  </p>
+                )}
+                {footerNote && <p class="text-foreground-muted text-sm">{footerNote}</p>}
+              </div>
             )}
-            {hasBottomSlot && <slot name="bottom" />}
-          </div>
-        )}
-      </>
-    )}
 
-    {layout === 'simple' && (
-      <>
-      <div class="flex flex-col md:flex-row justify-between items-center gap-[var(--space-stack-lg)]">
-        {/* Logo & Tagline */}
-        {!hideLogo && (
-          <div class="flex flex-col items-center md:items-start gap-2">
-            {hasLogoSlot ? (
-              <slot name="logo" />
-            ) : (
-              <a href={logoHref} class="flex items-center gap-2">
-                <Logo size="md" class="bg-brand-600" />
-                <span class="font-display text-base font-bold text-brand-600 dark:text-foreground">
-                  {siteConfig.name}
-                </span>
-              </a>
-            )}
-            {(hasTaglineSlot || tagline) && (
-              <p class="text-sm text-foreground-muted">
-                {hasTaglineSlot ? <slot name="tagline" /> : tagline}
-              </p>
-            )}
-          </div>
-        )}
-
-        {/* Navigation Links */}
-        <nav class="flex flex-wrap justify-center gap-[var(--space-inline-lg)] md:gap-[var(--space-stack-lg)] text-sm font-medium text-foreground-muted">
-          {allNavItems.map((item) => (
-            <a
-              href={item.href}
-              class="transition-colors hover:text-foreground"
-              target={item.external || item.href.startsWith('http') ? '_blank' : undefined}
-              rel={item.external || item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Social Links */}
-        {showSocial && resolvedSocialLinks.length > 0 && (
-          hasSocialSlot ? (
-            <slot name="social" />
-          ) : (
-            <div class="flex items-center gap-[var(--space-stack-md)]">
-              {resolvedSocialLinks.map((social) => (
+            <nav class="text-foreground-muted flex flex-wrap justify-center gap-x-[var(--space-inline-lg)] gap-y-3 text-sm font-medium">
+              {allNavItems.map((item) => (
                 <a
-                  href={social.href}
-                  class="transition-colors text-foreground-muted hover:text-foreground"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label || t('footer.followOn', locale, { platform: social.platform })}
+                  href={item.href}
+                  class="hover:text-foreground transition-colors"
+                  target={item.external || item.href.startsWith('http') ? '_blank' : undefined}
+                  rel={
+                    item.external || item.href.startsWith('http')
+                      ? 'noopener noreferrer'
+                      : undefined
+                  }
                 >
-                  <Icon name={getSocialIcon(social.platform)} size="md" />
+                  {item.label}
                 </a>
               ))}
-            </div>
-          )
-        )}
-      </div>
-      {showCopyright && (
-        <div class="mt-[var(--space-stack-lg)] pt-[var(--space-stack-lg)] border-t border-border text-center">
-          <p class="text-sm text-foreground-muted" set:html={legalLine} />
-        </div>
-      )}
-      </>
-    )}
+            </nav>
+          </div>
 
-    {layout === 'columns' && (
-      <>
-        <div class={useDerivedGrid ? derivedGridClass : footerColumnGridVariants({ columns: resolvedColumns })}>
-          {/* Logo Column */}
-          {!hideLogo && (
-            <div class="space-y-[var(--space-stack-md)]">
-              {hasLogoSlot ? (
-                <slot name="logo" />
-              ) : (
-                <a href={logoHref} class="flex items-center gap-2">
-                  <Logo size="md" class="bg-brand-600" />
-                  <span class="font-display text-base font-bold text-brand-600 dark:text-foreground">
-                    {siteConfig.name}
-                  </span>
-                </a>
+          {/* max-sm:pb-12 keeps the last centered line clear of the floating
+             back-to-top button, which covers the bottom-right corner on
+             narrow viewports where the line runs nearly full-width. */}
+          {(showCopyright || resolvedLegalLinks.length > 0) && (
+            <div class="border-border mt-[var(--space-stack-lg)] flex flex-col items-center gap-2 border-t pt-[var(--space-stack-lg)] text-center max-sm:pb-12">
+              {showCopyright && (
+                <p class="text-foreground-muted text-sm text-balance" set:html={legalLine} />
               )}
-              {(hasTaglineSlot || tagline) && (
-                <p class="text-sm max-w-xs text-foreground-muted">
-                  {hasTaglineSlot ? <slot name="tagline" /> : tagline}
-                </p>
-              )}
-              {showFooterNewsletter && !hasLogoSlot && (
-                <div class="max-w-xs pt-2">
-                  <NewsletterForm layout="stacked" size="sm" heading={t('newsletter.heading', locale)} description={t('newsletter.description', locale)} />
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Link Groups */}
-          {hasColumnsSlot ? (
-            <slot name="columns" />
-          ) : (
-            resolvedLinkGroups.map((group) => (
-              <div class="space-y-[var(--space-stack-md)]">
-                <h3 class="font-semibold text-sm text-foreground">
-                  {group.title}
-                </h3>
-                <ul class="space-y-2">
-                  {group.links.map((link) => (
-                    <li>
-                      {link.href ? (
-                        <a
-                          href={link.href}
-                          class="text-sm transition-colors text-foreground-muted hover:text-foreground"
-                          target={link.external || link.href.startsWith('http') ? '_blank' : undefined}
-                          rel={link.external || link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                        >
-                          {link.label}
-                        </a>
-                      ) : (
-                        <span class="text-sm text-foreground-subtle">{link.label}</span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          )}
-        </div>
-
-        {/* Bottom section */}
-        {(showCopyright || resolvedLegalLinks.length > 0) && (
-          <div class="mt-[var(--space-section-header)] pt-[var(--space-stack-lg)] border-t border-border flex flex-col md:flex-row justify-between items-center gap-[var(--space-stack-md)]">
-            {hasBottomSlot ? (
-              <slot name="bottom" />
-            ) : (
-              <>
-                {showCopyright && (
-                  <p class="text-sm text-foreground-muted" set:html={legalLine} />
-                )}
-                <div class="flex items-center gap-[var(--space-inline-lg)]">
+              {resolvedLegalLinks.length > 0 && (
+                <nav class="text-foreground-muted flex flex-wrap justify-center gap-x-[var(--space-inline-lg)] gap-y-2 text-xs">
                   {resolvedLegalLinks.map((link) => (
-                    <a
-                      href={link.href}
-                      class="text-sm transition-colors text-foreground-muted hover:text-foreground"
-                      target={link.external || link.href.startsWith('http') ? '_blank' : undefined}
-                      rel={link.external || link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    >
+                    <a href={link.href} class="hover:text-foreground transition-colors">
                       {link.label}
                     </a>
                   ))}
-                  <a
-                    href="https://reclamatiisal.anpc.ro/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Soluționarea alternativă a litigiilor prin ANPC"
-                    class="shrink-0 opacity-90 transition-opacity hover:opacity-100"
-                  >
-                    <img
-                      src="/anpc-sal.png"
-                      width="250"
-                      height="63"
-                      alt="ANPC – Soluționarea alternativă a litigiilor"
-                      loading="lazy"
-                      decoding="async"
-                      class="h-auto w-[200px]"
-                    />
+                </nav>
+              )}
+              {hasBottomSlot && <slot name="bottom" />}
+            </div>
+          )}
+        </>
+      )
+    }
+
+    {
+      layout === 'simple' && (
+        <>
+          <div class="flex flex-col items-center justify-between gap-[var(--space-stack-lg)] md:flex-row">
+            {/* Logo & Tagline */}
+            {!hideLogo && (
+              <div class="flex flex-col items-center gap-2 md:items-start">
+                {hasLogoSlot ? (
+                  <slot name="logo" />
+                ) : (
+                  <a href={logoHref} class="flex items-center gap-2">
+                    <Logo size="md" class="bg-brand-600" />
+                    <span class="font-display text-brand-600 dark:text-foreground text-base font-bold">
+                      {siteConfig.name}
+                    </span>
                   </a>
-                  {showSocial && resolvedSocialLinks.map((social) => (
+                )}
+                {(hasTaglineSlot || tagline) && (
+                  <p class="text-foreground-muted text-sm">
+                    {hasTaglineSlot ? <slot name="tagline" /> : tagline}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* Navigation Links */}
+            <nav class="text-foreground-muted flex flex-wrap justify-center gap-[var(--space-inline-lg)] text-sm font-medium md:gap-[var(--space-stack-lg)]">
+              {allNavItems.map((item) => (
+                <a
+                  href={item.href}
+                  class="hover:text-foreground transition-colors"
+                  target={item.external || item.href.startsWith('http') ? '_blank' : undefined}
+                  rel={
+                    item.external || item.href.startsWith('http')
+                      ? 'noopener noreferrer'
+                      : undefined
+                  }
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
+            {/* Social Links */}
+            {showSocial &&
+              resolvedSocialLinks.length > 0 &&
+              (hasSocialSlot ? (
+                <slot name="social" />
+              ) : (
+                <div class="flex items-center gap-[var(--space-stack-md)]">
+                  {resolvedSocialLinks.map((social) => (
                     <a
                       href={social.href}
-                      class="transition-colors text-foreground-muted hover:text-foreground"
+                      class="text-foreground-muted hover:text-foreground transition-colors"
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={social.label || t('footer.followOn', locale, { platform: social.platform })}
+                      aria-label={
+                        social.label || t('footer.followOn', locale, { platform: social.platform })
+                      }
                     >
                       <Icon name={getSocialIcon(social.platform)} size="md" />
                     </a>
                   ))}
                 </div>
-              </>
-            )}
+              ))}
           </div>
-        )}
-      </>
-    )}
+          {showCopyright && (
+            <div class="border-border mt-[var(--space-stack-lg)] border-t pt-[var(--space-stack-lg)] text-center">
+              <p class="text-foreground-muted text-sm" set:html={legalLine} />
+            </div>
+          )}
+        </>
+      )
+    }
 
-    {layout === 'minimal' && (
-      <div class="text-center">
-        {showCopyright && (
-          <p class="text-sm text-foreground-muted" set:html={legalLine} />
-        )}
-      </div>
-    )}
-
-    {layout === 'stacked' && (
-      <div class="flex flex-col items-center gap-[var(--space-stack-lg)] text-center">
-        {/* Logo */}
-        {!hideLogo && (
-          hasLogoSlot ? (
-            <slot name="logo" />
-          ) : (
-            <a href={logoHref} class="flex items-center gap-2">
-              <Logo size="md" class="bg-brand-600" />
-              <span class="font-display text-xl font-bold text-brand-600 dark:text-foreground">
-                {siteConfig.name}
-              </span>
-            </a>
-          )
-        )}
-
-        {/* Tagline */}
-        {(hasTaglineSlot || tagline) && (
-          <p class="text-sm max-w-md text-foreground-muted">
-            {hasTaglineSlot ? <slot name="tagline" /> : tagline}
-          </p>
-        )}
-
-        {/* Navigation Links */}
-        <nav class="flex flex-wrap justify-center gap-[var(--space-inline-lg)] text-sm font-medium text-foreground-muted">
-          {allNavItems.map((item) => (
-            <a
-              href={item.href}
-              class="transition-colors hover:text-foreground"
-              target={item.external || item.href.startsWith('http') ? '_blank' : undefined}
-              rel={item.external || item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Social Links */}
-        {showSocial && resolvedSocialLinks.length > 0 && (
-          <div class="flex items-center gap-[var(--space-stack-md)]">
-            {resolvedSocialLinks.map((social) => (
-              <a
-                href={social.href}
-                class="transition-colors text-foreground-muted hover:text-foreground"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label || t('footer.followOn', locale, { platform: social.platform })}
-              >
-                <Icon name={getSocialIcon(social.platform)} size="md" />
-              </a>
-            ))}
-          </div>
-        )}
-
-        {/* Copyright & Legal */}
-        {(showCopyright || resolvedLegalLinks.length > 0) && (
-          <div class="pt-[var(--space-stack-lg)] border-t border-border w-full flex flex-col items-center gap-[var(--space-stack-md)]">
-            {showCopyright && (
-              <p class="text-sm text-foreground-muted" set:html={legalLine} />
-            )}
-            {resolvedLegalLinks.length > 0 && (
-              <div class="flex items-center gap-[var(--space-inline-lg)]">
-                {resolvedLegalLinks.map((link) => (
-                  <a
-                    href={link.href}
-                    class="text-sm transition-colors text-foreground-muted hover:text-foreground"
-                  >
-                    {link.label}
+    {
+      layout === 'columns' && (
+        <>
+          <div
+            class={
+              useDerivedGrid
+                ? derivedGridClass
+                : footerColumnGridVariants({ columns: resolvedColumns })
+            }
+          >
+            {/* Logo Column */}
+            {!hideLogo && (
+              <div class="space-y-[var(--space-stack-md)]">
+                {hasLogoSlot ? (
+                  <slot name="logo" />
+                ) : (
+                  <a href={logoHref} class="flex items-center gap-2">
+                    <Logo size="md" class="bg-brand-600" />
+                    <span class="font-display text-brand-600 dark:text-foreground text-base font-bold">
+                      {siteConfig.name}
+                    </span>
                   </a>
-                ))}
+                )}
+                {(hasTaglineSlot || tagline) && (
+                  <p class="text-foreground-muted max-w-xs text-sm">
+                    {hasTaglineSlot ? <slot name="tagline" /> : tagline}
+                  </p>
+                )}
+                {showFooterNewsletter && !hasLogoSlot && (
+                  <div class="max-w-xs pt-2">
+                    <NewsletterForm
+                      layout="stacked"
+                      size="sm"
+                      heading={t('newsletter.heading', locale)}
+                      description={t('newsletter.description', locale)}
+                    />
+                  </div>
+                )}
               </div>
             )}
+
+            {/* Link Groups */}
+            {hasColumnsSlot ? (
+              <slot name="columns" />
+            ) : (
+              resolvedLinkGroups.map((group) => (
+                <div class="space-y-[var(--space-stack-md)]">
+                  <h3 class="text-foreground text-sm font-semibold">{group.title}</h3>
+                  <ul class="space-y-2">
+                    {group.links.map((link) => (
+                      <li>
+                        {link.href ? (
+                          <a
+                            href={link.href}
+                            class="text-foreground-muted hover:text-foreground text-sm transition-colors"
+                            target={
+                              link.external || link.href.startsWith('http') ? '_blank' : undefined
+                            }
+                            rel={
+                              link.external || link.href.startsWith('http')
+                                ? 'noopener noreferrer'
+                                : undefined
+                            }
+                          >
+                            {link.label}
+                          </a>
+                        ) : (
+                          <span class="text-foreground-subtle text-sm">{link.label}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            )}
           </div>
-        )}
-      </div>
-    )}
+
+          {/* Bottom section */}
+          {(showCopyright || resolvedLegalLinks.length > 0) && (
+            <div class="border-border mt-[var(--space-section-header)] flex flex-col items-center justify-between gap-[var(--space-stack-md)] border-t pt-[var(--space-stack-lg)] md:flex-row">
+              {hasBottomSlot ? (
+                <slot name="bottom" />
+              ) : (
+                <>
+                  {showCopyright && (
+                    <p class="text-foreground-muted text-sm" set:html={legalLine} />
+                  )}
+                  <div class="flex items-center gap-[var(--space-inline-lg)]">
+                    {resolvedLegalLinks.map((link) => (
+                      <a
+                        href={link.href}
+                        class="text-foreground-muted hover:text-foreground text-sm transition-colors"
+                        target={
+                          link.external || link.href.startsWith('http') ? '_blank' : undefined
+                        }
+                        rel={
+                          link.external || link.href.startsWith('http')
+                            ? 'noopener noreferrer'
+                            : undefined
+                        }
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                    <a
+                      href="https://reclamatiisal.anpc.ro/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Soluționarea alternativă a litigiilor prin ANPC"
+                      class="shrink-0 opacity-90 transition-opacity hover:opacity-100"
+                    >
+                      <img
+                        src="/anpc-sal.png"
+                        width="250"
+                        height="63"
+                        alt="ANPC – Soluționarea alternativă a litigiilor"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-auto w-[200px]"
+                      />
+                    </a>
+                    {showSocial &&
+                      resolvedSocialLinks.map((social) => (
+                        <a
+                          href={social.href}
+                          class="text-foreground-muted hover:text-foreground transition-colors"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={
+                            social.label ||
+                            t('footer.followOn', locale, { platform: social.platform })
+                          }
+                        >
+                          <Icon name={getSocialIcon(social.platform)} size="md" />
+                        </a>
+                      ))}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+        </>
+      )
+    }
+
+    {
+      layout === 'minimal' && (
+        <div class="text-center">
+          {showCopyright && <p class="text-foreground-muted text-sm" set:html={legalLine} />}
+        </div>
+      )
+    }
+
+    {
+      layout === 'stacked' && (
+        <div class="flex flex-col items-center gap-[var(--space-stack-lg)] text-center">
+          {/* Logo */}
+          {!hideLogo &&
+            (hasLogoSlot ? (
+              <slot name="logo" />
+            ) : (
+              <a href={logoHref} class="flex items-center gap-2">
+                <Logo size="md" class="bg-brand-600" />
+                <span class="font-display text-brand-600 dark:text-foreground text-xl font-bold">
+                  {siteConfig.name}
+                </span>
+              </a>
+            ))}
+
+          {/* Tagline */}
+          {(hasTaglineSlot || tagline) && (
+            <p class="text-foreground-muted max-w-md text-sm">
+              {hasTaglineSlot ? <slot name="tagline" /> : tagline}
+            </p>
+          )}
+
+          {/* Navigation Links */}
+          <nav class="text-foreground-muted flex flex-wrap justify-center gap-[var(--space-inline-lg)] text-sm font-medium">
+            {allNavItems.map((item) => (
+              <a
+                href={item.href}
+                class="hover:text-foreground transition-colors"
+                target={item.external || item.href.startsWith('http') ? '_blank' : undefined}
+                rel={
+                  item.external || item.href.startsWith('http') ? 'noopener noreferrer' : undefined
+                }
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Social Links */}
+          {showSocial && resolvedSocialLinks.length > 0 && (
+            <div class="flex items-center gap-[var(--space-stack-md)]">
+              {resolvedSocialLinks.map((social) => (
+                <a
+                  href={social.href}
+                  class="text-foreground-muted hover:text-foreground transition-colors"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={
+                    social.label || t('footer.followOn', locale, { platform: social.platform })
+                  }
+                >
+                  <Icon name={getSocialIcon(social.platform)} size="md" />
+                </a>
+              ))}
+            </div>
+          )}
+
+          {/* Copyright & Legal */}
+          {(showCopyright || resolvedLegalLinks.length > 0) && (
+            <div class="border-border flex w-full flex-col items-center gap-[var(--space-stack-md)] border-t pt-[var(--space-stack-lg)]">
+              {showCopyright && <p class="text-foreground-muted text-sm" set:html={legalLine} />}
+              {resolvedLegalLinks.length > 0 && (
+                <div class="flex items-center gap-[var(--space-inline-lg)]">
+                  {resolvedLegalLinks.map((link) => (
+                    <a
+                      href={link.href}
+                      class="text-foreground-muted hover:text-foreground text-sm transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )
+    }
   </div>
 
   {/* Default slot for additional content */}

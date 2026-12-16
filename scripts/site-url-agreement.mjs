@@ -88,7 +88,7 @@ export function disagreementMessage(page, found) {
     'astro.config.mjs, which reads process.env. The JSON-LD comes from `url` ' +
     'in src/config/site.config.ts, which reads astro:env/server. Those two do ' +
     'not read the same places, so SITE_URL has to reach both.\n\n' +
-    'Set SITE_URL in your host\'s environment variables, where both see it. ' +
+    "Set SITE_URL in your host's environment variables, where both see it. " +
     'If you set it in a .env file, check that the file is one the build loads ' +
     '— astro.config.mjs does not read .env on its own.\n\n' +
     'Shipping this would put canonical tags for a domain you may not own on ' +

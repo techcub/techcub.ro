@@ -25,7 +25,12 @@ const pkg = JSON.parse(read('package.json')) as {
 const deps = { ...pkg.dependencies, ...pkg.devDependencies };
 
 /** "1.2.3", "^1.2.3", ">=1.2.3" → "1.2" */
-const majorMinor = (range: string) => range.replace(/^[^\d]*/, '').split('.').slice(0, 2).join('.');
+const majorMinor = (range: string) =>
+  range
+    .replace(/^[^\d]*/, '')
+    .split('.')
+    .slice(0, 2)
+    .join('.');
 
 describe('what the README claims', () => {
   it('documents only commands that exist', () => {

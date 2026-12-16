@@ -245,11 +245,7 @@
           "responsibly.",
           "close to the client."
         ],
-        "typingWordsMobile": [
-          "carefully.",
-          "properly.",
-          "responsibly."
-        ],
+        "typingWordsMobile": ["carefully.", "properly.", "responsibly."],
         "description": "A free, open-source Astro 7 starter theme to build anything on."
       },
       "story": {
@@ -477,11 +473,7 @@
         "titleLead": "Web design, development,",
         "titleHighlight": "and optimisation",
         "description": "Three services, one product: a sleek, lightning-fast custom Astro website you're proud to put your name on.",
-        "jumpLabels": [
-          "Web design",
-          "Web development",
-          "Web optimisation"
-        ]
+        "jumpLabels": ["Web design", "Web development", "Web optimisation"]
       },
       "design": {
         "badge": "Design",
@@ -1361,11 +1353,7 @@
           "stays secure.",
           "grows with you."
         ],
-        "typingWordsMobile": [
-          "works for you.",
-          "stays secure.",
-          "grows with you."
-        ],
+        "typingWordsMobile": ["works for you.", "stays secure.", "grows with you."],
         "description": "Web development, computer repair, IT support and IT management for individuals, professionals and small organizations — in Cluj-Napoca or remotely.",
         "descriptionMobile": "Web development and IT services for individuals, professionals and small organizations.",
         "primary": "View services",
