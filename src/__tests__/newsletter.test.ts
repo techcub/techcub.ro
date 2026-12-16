@@ -18,6 +18,21 @@ describe('Notification subscriptions', () => {
         .success
     ).toBe(false);
   });
+  it('accepts 1,000 unique notifications and rejects a manifest above that limit', () => {
+    const items = Array.from({ length: 1001 }, (_, index) => ({
+      id: `post-${index}:en`,
+      locale: 'en',
+      title: 'Update',
+      description: 'News',
+      publishedAt: '2026-09-05T00:00:00.000Z',
+      path: `/en/blog/post-${index}/`,
+    }));
+    expect(manifestSchema.safeParse({ version: 1, items: items.slice(0, 1000) }).success).toBe(
+      true
+    );
+    expect(manifestSchema.safeParse({ version: 1, items }).success).toBe(false);
+  });
+
   it('rejects unsafe content URLs and duplicate publication identities', () => {
     const item = {
       id: 'intune-lab:ro',
