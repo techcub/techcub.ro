@@ -9,7 +9,7 @@ Site-ul oficial [techcub.ro](https://techcub.ro), construit cu Astro, Tailwind C
 ## Cerinte
 
 - **Node.js 22.12.0+**
-- **pnpm 10.33.0**
+- **pnpm 10.34.10**
 
 ## Dezvoltare locala
 
