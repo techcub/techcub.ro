@@ -73,7 +73,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.9",
+    "@astrojs/check": "0.9.12",
     "@bruits/satteri-wasm32-wasi": "0.11.7",
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.1",
@@ -88,7 +88,7 @@
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-tailwindcss": "^0.6.9",
     "tailwindcss": "^4.3.1",
-    "typescript": "^5.7.0",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",
     "vitest": "^4.1.12",
     "wrangler": "4.174.0"
