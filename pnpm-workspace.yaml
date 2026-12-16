@@ -3,3 +3,13 @@ allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
+
+overrides:
+  # Edge bundling uses tar.create only. Keep portable gzip metadata and entry paths.
+  '@netlify/edge-bundler@16.2.0>tar': 8.1.9
+  # These parents pin older releases. Keep the v6 matcher and v2 YAML document APIs.
+  '@vercel/routing-utils@6.6.4>path-to-regexp': 6.3.0
+  'yaml-language-server@1.20.0>yaml': 2.9.1
+  # Keep SVGO and its selector engine on the same parser for SVG style matching.
+  'svgo@4.1.0>css-what': 8.1.0
+  'css-select@6.0.0>css-what': 8.1.0
