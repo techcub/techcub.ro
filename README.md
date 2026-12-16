@@ -2,13 +2,13 @@
 
 Site-ul oficial [techcub.ro](https://techcub.ro), construit cu Astro, Tailwind CSS si TypeScript.
 
-![Astro 7.2](https://img.shields.io/badge/Astro-7.2-BC52EE)
+![Astro 7.5](https://img.shields.io/badge/Astro-7.5-BC52EE)
 ![Tailwind 4.3](https://img.shields.io/badge/Tailwind-4.3-38BDF8)
 ![TypeScript 5.7](https://img.shields.io/badge/TypeScript-5.7-3178C6)
 
 ## Cerinte
 
-- **Node.js 22.12.0+**
+- **Node.js 22.23.4+**
 - **pnpm 10.34.10**
 
 ## Dezvoltare locala
