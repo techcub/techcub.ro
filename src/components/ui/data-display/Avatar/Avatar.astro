@@ -27,17 +27,19 @@ const initials = fallback || alt
 
 <div class={cn(avatarVariants({ size }), className)} {...attrs}>
   {src ? (
-    <img
-      src={src}
-      alt={alt}
-      class="w-full h-full object-cover"
-      loading="lazy"
-      decoding="async"
-      data-avatar-img
-    />
-    <span class="hidden items-center justify-center w-full h-full" aria-hidden="true" data-avatar-fallback>
-      {initials || '?'}
-    </span>
+    <>
+      <img
+        src={src}
+        alt={alt}
+        class="w-full h-full object-cover"
+        loading="lazy"
+        decoding="async"
+        data-avatar-img
+      />
+      <span class="hidden items-center justify-center w-full h-full" aria-hidden="true" data-avatar-fallback>
+        {initials || '?'}
+      </span>
+    </>
   ) : (
     <span aria-hidden="true">{initials || '?'}</span>
   )}

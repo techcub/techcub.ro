@@ -124,7 +124,7 @@ const analyticsDataJson = JSON.stringify({
 
 {/* ── No consent: load GTM directly ── */}
 {noConsent && hasGtm && (
-  <script is:inline>
+  <script is:inline set:html={`
     (function(){
       const d = JSON.parse(document.getElementById('analytics-data').textContent);
       const i = d.gtmId;
@@ -136,14 +136,14 @@ const analyticsDataJson = JSON.stringify({
       j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
       f.parentNode.insertBefore(j, f);
     })();
-  </script>
+  `} />
 )}
 
 {/* ── No consent: load GA directly ── */}
 {noConsent && hasGa && (
   <>
     <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
-    <script is:inline>
+    <script is:inline set:html={`
       (function(){
         const d = JSON.parse(document.getElementById('analytics-data').textContent);
         window.dataLayer = window.dataLayer || [];
@@ -151,13 +151,13 @@ const analyticsDataJson = JSON.stringify({
         gtag('js', new Date());
         gtag('config', d.gaId);
       })();
-    </script>
+    `} />
   </>
 )}
 
 {/* ── Consent enabled: set consent defaults BEFORE loading scripts ── */}
 {consentEnabled && hasAnalytics && (
-  <script is:inline>
+  <script is:inline set:html={`
     (function(){
       const d = JSON.parse(document.getElementById('analytics-data').textContent);
       window.dataLayer = window.dataLayer || [];
@@ -200,12 +200,12 @@ const analyticsDataJson = JSON.stringify({
       gtag('consent', 'default', gcmValues);
       window.__consentState = { decided: decided, categories: categories };
     })();
-  </script>
+  `} />
 )}
 
 {/* ── V2 mode: load GTM after consent defaults ── */}
 {isV2 && hasGtm && (
-  <script is:inline>
+  <script is:inline set:html={`
     (function(){
       const d = JSON.parse(document.getElementById('analytics-data').textContent);
       const i = d.gtmId;
@@ -217,14 +217,14 @@ const analyticsDataJson = JSON.stringify({
       j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
       f.parentNode.insertBefore(j, f);
     })();
-  </script>
+  `} />
 )}
 
 {/* ── V2 mode: load GA after consent defaults ── */}
 {isV2 && hasGa && (
   <>
     <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
-    <script is:inline>
+    <script is:inline set:html={`
       (function(){
         const d = JSON.parse(document.getElementById('analytics-data').textContent);
         window.dataLayer = window.dataLayer || [];
@@ -232,7 +232,7 @@ const analyticsDataJson = JSON.stringify({
         gtag('js', new Date());
         gtag('config', d.gaId);
       })();
-    </script>
+    `} />
   </>
 )}
 
@@ -246,7 +246,7 @@ const analyticsDataJson = JSON.stringify({
 
 {/* ── Strict mode: conditionally load GTM if consent already granted ── */}
 {isStrict && hasGtm && (
-  <script is:inline>
+  <script is:inline set:html={`
     (function(){
       const d = JSON.parse(document.getElementById('analytics-data').textContent);
       if (window.__consentState && window.__consentState.decided && window.__consentState.categories[d.analyticsCategoryKey]) {
@@ -260,12 +260,12 @@ const analyticsDataJson = JSON.stringify({
         f.parentNode.insertBefore(j, f);
       }
     })();
-  </script>
+  `} />
 )}
 
 {/* ── Strict mode: conditionally load GA if consent already granted ── */}
 {isStrict && hasGa && (
-  <script is:inline>
+  <script is:inline set:html={`
     (function(){
       const d = JSON.parse(document.getElementById('analytics-data').textContent);
       if (window.__consentState && window.__consentState.decided && window.__consentState.categories[d.analyticsCategoryKey]) {
@@ -279,5 +279,5 @@ const analyticsDataJson = JSON.stringify({
         gtag('config', d.gaId);
       }
     })();
-  </script>
+  `} />
 )}

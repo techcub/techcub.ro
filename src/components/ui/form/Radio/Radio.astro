@@ -32,7 +32,7 @@ const isCard = variant === 'card';
         error && 'border-destructive'
       )}
     >
-      <!-- Radio indicator with checkmark inside -->
+      {/* Radio indicator with checkmark inside */}
       <div class="relative flex items-center justify-center mt-0.5 shrink-0">
         <input
           type="radio"
@@ -43,7 +43,7 @@ const isCard = variant === 'card';
           disabled={disabled}
           {...attrs}
         />
-        <!-- Outer circle -->
+        {/* Outer circle */}
         <div
           class={cn(
             'h-5 w-5 rounded-full',
@@ -54,7 +54,7 @@ const isCard = variant === 'card';
             'group-hover:border-foreground-muted'
           )}
         />
-        <!-- Checkmark inside circle -->
+        {/* Checkmark inside circle */}
         <svg
           class={cn(
             'absolute h-3 w-3 text-background',
@@ -73,7 +73,7 @@ const isCard = variant === 'card';
         </svg>
       </div>
 
-      <!-- Content -->
+      {/* Content */}
       {(label || description) && (
         <div class="flex-1 grid gap-0.5">
           {label && (
@@ -107,7 +107,7 @@ const isCard = variant === 'card';
         disabled && 'cursor-not-allowed opacity-50'
       )}
     >
-      <!-- Custom radio visual -->
+      {/* Custom radio visual */}
       <div class="relative flex items-center justify-center mt-0.5 shrink-0">
         <input
           type="radio"
@@ -118,7 +118,7 @@ const isCard = variant === 'card';
           disabled={disabled}
           {...attrs}
         />
-        <!-- Radio circle -->
+        {/* Radio circle */}
         <div
           class={cn(
             'h-[18px] w-[18px] rounded-full',
@@ -131,7 +131,7 @@ const isCard = variant === 'card';
             error && 'border-destructive peer-focus-visible:ring-destructive'
           )}
         />
-        <!-- Inner dot -->
+        {/* Inner dot */}
         <div
           class={cn(
             'absolute h-2 w-2 rounded-full',
@@ -143,7 +143,7 @@ const isCard = variant === 'card';
         />
       </div>
 
-      <!-- Label and description -->
+      {/* Label and description */}
       {(label || description) && (
         <div class="grid gap-0.5 leading-tight">
           {label && (
