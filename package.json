@@ -77,7 +77,7 @@
     "@bruits/satteri-wasm32-wasi": "0.11.7",
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^22.10.0",
+    "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.17.0",
