@@ -7,8 +7,7 @@ import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import icon from 'astro-icon';
 import tailwindcss from '@tailwindcss/vite';
-import vercel from '@astrojs/vercel';
-import netlify from '@astrojs/netlify';
+import cloudflare from '@astrojs/cloudflare';
 import { createIndex, close } from 'pagefind';
 import i18nConfig from './src/config/i18n.config.ts';
 import { SITE_URL_FALLBACK } from './src/config/site-url.ts';
@@ -60,28 +59,6 @@ for (const file of ['.env.local', '.env']) {
 }
 
 /**
- * Deploy-target adapter selection. Vercel is the default; set
- * `DEPLOY_TARGET=netlify` or `DEPLOY_TARGET=cloudflare` to build for those
- * platforms instead. All three keep `output: 'static'`, so every page is
- * prerendered and only the `prerender = false` API routes (the contact form
- * and newsletter) ship as the platform's serverless/edge function — on
- * Cloudflare Pages, as a Pages Function.
- */
-const deployTarget = process.env.DEPLOY_TARGET;
-async function resolveAdapter() {
-  switch (deployTarget) {
-    case 'netlify':
-      return netlify();
-    case 'cloudflare': {
-      const { default: cloudflare } = await import('@astrojs/cloudflare');
-      return cloudflare();
-    }
-    default:
-      return vercel();
-  }
-}
-
-/**
  * Build-time check that the site knows its own address.
  *
  * With `SITE_URL` unset the build still succeeds, and every canonical tag,
@@ -109,10 +86,8 @@ function siteUrlCheck() {
 /**
  * Pagefind static search index, generated after every `astro build`.
  *
- * Runs in the `astro:build:done` hook so it indexes the *actual* output
- * directory — the Vercel adapter writes to `.vercel/output/static`, Netlify,
- * Cloudflare, and plain static builds to `dist/` — without the build command
- * needing to know which. The index is served from `/pagefind/` and loaded lazily by
+ * The build hook indexes the generated assets. The index is served from
+ * `/pagefind/` and loaded lazily by
  * `src/components/layout/SearchModal.astro`; `astro dev` has no index, and
  * the search modal explains that instead of erroring.
  */
@@ -136,20 +111,8 @@ function pagefind() {
 /**
  * Favicon PNG/ICO files, written after every `astro build`.
  *
- * These used to be prerendered endpoints under `src/pages/`. That worked on
- * Vercel and Netlify but broke on Cloudflare: `@astrojs/cloudflare` prerenders
- * routes inside workerd, and the renderer needs `sharp`, a native Node module
- * that cannot load there. Every favicon route failed with
- * `No such module "…/chunks/sharp"` and the build died — so Cloudflare users
- * got no site at all. Reported in #600.
- *
- * `astro:build:done` always runs in Node, whichever adapter is active, and
- * `dir` already points at that adapter's real output directory. So the same
- * files land in the same place on all three targets, with no native module
- * anywhere near a page.
- *
- * `favicon.svg` is written here too so the vector and raster variants are
- * always generated from the same brand mark.
+ * Run sharp in the Node build hook because the Cloudflare prerender
+ * runtime cannot load native Node modules.
  */
 function faviconAssets() {
   const pngSizes = {
@@ -368,7 +331,7 @@ const astroI18nOptions = i18nEnabled
 
 export default defineConfig({
   output: 'static',
-  adapter: await resolveAdapter(),
+  adapter: cloudflare(),
   site: process.env.SITE_URL || SITE_URL_FALLBACK,
   ...(astroI18nOptions ? { i18n: astroI18nOptions } : {}),
 

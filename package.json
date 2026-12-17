@@ -29,8 +29,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:netlify": "DEPLOY_TARGET=netlify astro build",
-    "build:cloudflare": "DEPLOY_TARGET=cloudflare astro build",
+    "build:cloudflare": "astro build",
     "verify": "node scripts/verify-build.mjs",
     "preview": "astro preview",
     "check": "astro check",
@@ -47,10 +46,8 @@
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.11",
     "@astrojs/mdx": "8.2.0",
-    "@astrojs/netlify": "^8.2.15",
     "@astrojs/react": "7.1.10",
     "@astrojs/sitemap": "^3.7.8",
-    "@astrojs/vercel": "^12.0.2",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/manrope": "^5.2.8",
     "@fontsource-variable/outfit": "^5.3.1",
