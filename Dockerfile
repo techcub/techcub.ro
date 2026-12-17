@@ -28,7 +28,7 @@ RUN corepack enable
 
 # Dependency manifests first: this layer is cached until they change, so
 # editing a page does not reinstall the tree.
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN corepack install && pnpm install --frozen-lockfile
 
 COPY . .
