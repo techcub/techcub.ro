@@ -37,9 +37,7 @@ export async function renderOgPng(options: OgImageOptions): Promise<Buffer> {
  * The card's type is drawn by sharp through the system font stack, so a build
  * environment with an empty font set — a bare `node:*-slim` container is the
  * usual case — produces a card with its background and rules but no words, and
- * does so silently. Hosted builders (Vercel, Netlify, Cloudflare Pages, GitHub
- * Actions) and every desktop OS ship fonts, so this only ever fires on setups
- * that need telling.
+ * does so silently. Install system fonts on custom build hosts.
  */
 let fontProbe: Promise<boolean> | null = null;
 let fontWarningShown = false;

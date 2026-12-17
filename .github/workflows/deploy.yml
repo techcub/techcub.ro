@@ -27,21 +27,11 @@ jobs:
       - run: pnpm run newsletter:build
       - run: pnpm run test:run
 
-  # Every deploy target gets built and inspected.
-  #
-  # Both Cloudflare failures in #600 shipped because nothing here ever built
-  # anything but the default adapter. One of them died loudly; the other
-  # reported a completely successful build and wrote 89 pages containing the
-  # string "[object Object]". So a green exit code is not the test — the
-  # verify step reads the output back and is what actually catches that.
+  # Inspect generated HTML because a successful build can still emit invalid pages.
   build:
-    name: Build (${{ matrix.target }})
+    name: Build (cloudflare)
     needs: quality
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        target: [vercel, netlify, cloudflare]
     steps:
       - uses: actions/checkout@v4
       # No version here on purpose: pnpm/action-setup reads `packageManager`
@@ -55,10 +45,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: Build
-        run: pnpm run build
+        run: pnpm run build:cloudflare
         env:
-          # `vercel` is the default and takes no DEPLOY_TARGET.
-          DEPLOY_TARGET: ${{ matrix.target != 'vercel' && matrix.target || '' }}
           SITE_URL: ${{ secrets.SITE_URL || 'https://example.com' }}
 
       - name: Verify the output is a usable site
@@ -188,13 +176,4 @@ jobs:
         if: always()
         run: docker compose --profile export down -v --remove-orphans || true
 
-# Deployment is left to the platform's own Git integration by default.
-# To deploy from here instead, add one of these to a job that runs after
-# `build`, guarded by `if: github.ref == 'refs/heads/main'`:
-#
-#   Vercel      amondnet/vercel-action@v25
-#               vercel-token / vercel-org-id / vercel-project-id, args '--prod'
-#   Netlify     nwtgck/actions-netlify@v2
-#               publish-dir './dist', NETLIFY_AUTH_TOKEN, NETLIFY_SITE_ID
-#   Cloudflare  cloudflare/wrangler-action@v3
-#               apiToken, accountId, command 'deploy'
+# Cloudflare deploys main through its Git integration.

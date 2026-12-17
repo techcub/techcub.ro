@@ -42,7 +42,15 @@ Configurarea notificărilor pentru proiecte și articole, activarea și regulile
 Domeniul de productie este `https://techcub.ro`. Build-ul Cloudflare foloseste:
 
 ```bash
-DEPLOY_TARGET=cloudflare pnpm build
+pnpm build:cloudflare
 ```
 
-Proiectul necesita Linux x64 pentru build-ul Cloudflare deoarece runtime-ul local Cloudflare nu este disponibil pe Windows ARM.
+Cloudflare Workers este singura platformă de publicare. Comenzile `pnpm build` și
+`pnpm build:cloudflare` generează același Worker și aceleași fișiere statice în
+`dist/client/`. Nu mai este necesară selectarea unei platforme prin `DEPLOY_TARGET`.
+
+Pentru dezvoltare și previzualizare este necesar un sistem compatibil cu
+`workerd`. Pe Linux sunt acceptate arhitecturile x64 și ARM64.
+După build, folosește `pnpm preview` pentru a testa site-ul cu Worker-ul local.
+Previzualizarea Docker servește doar fișierele statice. Rutele `/api/*`
+răspund cu HTTP 501 în container.

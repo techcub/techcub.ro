@@ -13,11 +13,10 @@
 #   dependency tree runs other people's install scripts; here they run in a
 #   container that can see this repository and nothing else of yours.
 #
-# It is not how you deploy. See the README for that — the theme builds for
-# Vercel, Netlify and Cloudflare, and only those builds carry the API routes.
+# The Cloudflare Worker handles API routes outside this static preview.
 
 # ── Build ────────────────────────────────────────────────────────────────────
-# Node 22 matches .nvmrc and the `engines` floor of 22.12.0.
+# Node 22 matches .nvmrc and the `engines` floor of 22.23.4.
 FROM node:22 AS build
 
 WORKDIR /app
@@ -73,9 +72,7 @@ RUN pnpm run build
 # ── Runtime ──────────────────────────────────────────────────────────────────
 FROM nginx:alpine AS runtime
 
-# `dist/client` is what Astro writes for every deploy target. The adapters
-# then copy it into their own layout — .vercel/output/static and so on — so
-# this is the one path that does not depend on which target was built.
+# Copy just the static assets. The Worker stays outside the nginx image.
 COPY --from=build /app/dist/client /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/nginx.conf
 

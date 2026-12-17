@@ -7,9 +7,7 @@
  * the string "[object Object]" while the build logged nothing but success.
  * Anything that only watches for a non-zero exit misses both.
  *
- * Run after `astro build`, or via `pnpm verify:<target>`. Finds the output
- * directory itself, since it differs per adapter: Vercel and Cloudflare write
- * to `dist/client`, Netlify to `dist`.
+ * Check the Cloudflare client output used by production and the static preview.
  */
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -38,14 +36,6 @@ async function exists(path) {
   }
 }
 
-async function findOutputDir() {
-  for (const candidate of ['dist/client', 'dist']) {
-    const path = join(ROOT, candidate);
-    if (await exists(join(path, 'index.html'))) return path;
-  }
-  return null;
-}
-
 async function walk(directory, match) {
   const found = [];
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -59,11 +49,9 @@ async function walk(directory, match) {
 const failures = [];
 const note = (message) => process.stdout.write(`  ${message}\n`);
 
-const out = await findOutputDir();
-if (!out) {
-  console.error(
-    'verify-build: no build output found — expected dist/client/index.html or dist/index.html'
-  );
+const out = join(ROOT, 'dist/client');
+if (!(await exists(join(out, 'index.html')))) {
+  console.error('verify-build: expected dist/client/index.html');
   process.exit(1);
 }
 note(`output directory: ${out.replace(ROOT + '/', '')}`);
